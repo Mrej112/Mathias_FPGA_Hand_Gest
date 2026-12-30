@@ -38,7 +38,7 @@ ax1.fill_between([0.5, 5], 146, 157, color='C0', alpha=0.25, lw=0); ax1.fill_bet
 ax1.plot([0, 15], [(len(h) - 1) / 2 / fs * 1000] * 2, color='C0', lw=1.4, label='FIR (constant)')
 ax1.plot(f, gd, color='C1', lw=1.4, ls='--', label='IIR')
 ax1.text(0.7, 160, 'measured', fontsize=7.5, color='C0'); ax1.text(0.7, 57, 'measured', fontsize=7.5, color='C1')
-ax1.set(xlim=(0, 12), ylim=(0, 230), xlabel='Frequency (Hz)', ylabel='Delay (ms)'); ax1.set_title('(a) Group delay', fontsize=9)
+ax1.set(xlim=(0, 12), ylim=(0, 230), xlabel='Frequency (Hz)', ylabel='Delay (ms)'); ax1.set_title('Group delay', fontsize=9)
 ax1.legend(loc='upper right', fontsize=7.5, frameon=False)
 t = np.linspace(0, 2 * np.pi, 400); ax2.plot(np.cos(t), np.sin(t), color='0.5', lw=0.8)
 ax2.axhline(0, color='0.85', lw=0.6); ax2.axvline(0, color='0.85', lw=0.6)
@@ -48,7 +48,7 @@ for pp, y0 in zip(sorted(p[p.imag > 0], key=lambda q: -abs(q)), (0.62, 0.30)):
     ax2.annotate(f'|p| = {abs(pp):.2f}, {np.angle(pp) * fs / 2 / np.pi:.1f} Hz', xy=(pp.real, pp.imag), xytext=(-0.55, y0), fontsize=7,
                  arrowprops=dict(arrowstyle='-', color='0.5', lw=0.6))
 ax2.set_aspect('equal'); ax2.set(xlim=(-1.15, 1.2), ylim=(-1.15, 1.15), xticks=[-1, 0, 1], yticks=[-1, 0, 1], xlabel='Re', ylabel='Im')
-ax2.set_title('(b) IIR poles and zeros', fontsize=9); ax2.legend(loc='lower left', fontsize=7, frameon=False)
+ax2.set_title('IIR poles and zeros', fontsize=9); ax2.legend(loc='lower left', fontsize=7, frameon=False)
 for ax in (ax1, ax2):
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
 fig.tight_layout(pad=0.4); fig.savefig('filter_delay_polezero.pdf'); fig.savefig('filter_delay_polezero.png', dpi=200)
