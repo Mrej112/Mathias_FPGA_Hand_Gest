@@ -1,0 +1,13 @@
+{
+  "name": "CNN_1D_Shape",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "CNN_1D_Shape"
+  },
+  "useSysrootToolchain": false,
+  "template": "empty_hls_component"
+}

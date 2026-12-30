@@ -1,0 +1,465 @@
+{
+    "graphjs": {
+        "version": "1.0",
+        "keys": [
+            {
+                "abrv": "VH",
+                "name": "vert_hid",
+                "type": "int",
+                "for": "node"
+            },
+            {
+                "abrv": "VM",
+                "name": "vert_name",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "VT",
+                "name": "vert_type",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "BA",
+                "name": "base_addr",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "HA",
+                "name": "high_addr",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "BP",
+                "name": "base_param",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "HP",
+                "name": "high_param",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "MA",
+                "name": "master_addrspace",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "MX",
+                "name": "master_instance",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "MI",
+                "name": "master_interface",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "MS",
+                "name": "master_segment",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "MV",
+                "name": "master_vlnv",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "SX",
+                "name": "slave_instance",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "SI",
+                "name": "slave_interface",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "MM",
+                "name": "slave_memmap",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "SS",
+                "name": "slave_segment",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "SV",
+                "name": "slave_vlnv",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "TM",
+                "name": "memory_type",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "TU",
+                "name": "usage_type",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "LT",
+                "name": "lock_type",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "BT",
+                "name": "boot_type",
+                "type": "string",
+                "for": "node"
+            },
+            {
+                "abrv": "EH",
+                "name": "edge_hid",
+                "type": "int",
+                "for": "edge"
+            }
+        ],
+        "vertice_type_order": [
+            {
+                "abrv": "BC",
+                "desc": "Block Container"
+            },
+            {
+                "abrv": "PR",
+                "desc": "Parital Reference"
+            },
+            {
+                "abrv": "VR",
+                "desc": "Variant"
+            },
+            {
+                "abrv": "PM",
+                "desc": "Variant Permutations"
+            },
+            {
+                "abrv": "CX",
+                "desc": "Boundary Connection"
+            },
+            {
+                "abrv": "AC",
+                "desc": "Assignment Coordinate"
+            },
+            {
+                "abrv": "ACE",
+                "desc": "Excluded Assign Coordinate"
+            },
+            {
+                "abrv": "APX",
+                "desc": "Boundary Aperture"
+            },
+            {
+                "abrv": "CIP",
+                "desc": "High level Processing System"
+            }
+        ],
+        "vertices": {
+            "V0": {
+                "VM": "/RM1_CNN_0",
+                "VT": "BC",
+                "TU": "is_dfx_mode"
+            },
+            "V1": {
+                "VM": "design_1",
+                "VT": "BC"
+            },
+            "V2": {
+                "VH": "2",
+                "VM": "design_1",
+                "VT": "VR"
+            },
+            "V3": {
+                "VH": "3",
+                "VM": "RM1_CNN_inst_0",
+                "VT": "VR"
+            },
+            "V4": {
+                "VH": "5",
+                "VM": "RM1_CNN",
+                "VT": "VR"
+            },
+            "V5": {
+                "VH": "7",
+                "VM": "RM2_SNN_inst_0",
+                "VT": "VR"
+            },
+            "V6": {
+                "VH": "6",
+                "VT": "PM",
+                "TU": "active"
+            },
+            "V7": {
+                "VH": "10",
+                "VT": "PM"
+            },
+            "V8": {
+                "VH": "14",
+                "VT": "PM"
+            },
+            "V9": {
+                "VT": "CX",
+                "BP": "C_S_AXI_BASEADDR",
+                "HP": "C_S_AXI_HIGHADDR",
+                "MX": "/RM1_CNN_0",
+                "MI": "m_axi_gesture_mem_0",
+                "SX": "/axi_bram_ctrl_0",
+                "SI": "S_AXI",
+                "MM": "S_AXI",
+                "SS": "Mem0",
+                "SV": "xilinx.com:ip:axi_bram_ctrl:4.1",
+                "TM": "both",
+                "TU": "memory"
+            },
+            "V10": {
+                "VT": "CX",
+                "BA": "0x40000000",
+                "HA": "0x7FFFFFFF",
+                "MA": "Data",
+                "MX": "/processing_system7_0",
+                "MI": "M_AXI_GP0",
+                "MV": "xilinx.com:ip:processing_system7:5.5",
+                "SX": "/RM1_CNN_0",
+                "SI": "s_axi_CTRL_0"
+            },
+            "V11": {
+                "VT": "AC",
+                "BA": "0x40010000",
+                "HA": "0x4001FFFF",
+                "BP": "C_S_AXI_CNN_CTRL_BASEADDR",
+                "HP": "C_S_AXI_CNN_CTRL_HIGHADDR",
+                "MA": "Data",
+                "MX": "/processing_system7_0",
+                "MI": "M_AXI_GP0",
+                "MS": "SEG_gesture_detect_0_Reg",
+                "MV": "xilinx.com:ip:processing_system7:5.5",
+                "SX": "/RM1_CNN_0/gesture_detect_0",
+                "SI": "s_axi_CNN_CTRL",
+                "SS": "Reg",
+                "SV": "xilinx.com:hls:gesture_detect:1.0",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V12": {
+                "VT": "AC",
+                "BA": "0x40010000",
+                "HA": "0x4001FFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/processing_system7_0",
+                "MI": "M_AXI_GP0",
+                "MS": "SEG_snn_mlp_0_Reg",
+                "MV": "xilinx.com:ip:processing_system7:5.5",
+                "SX": "/RM1_CNN_0/snn_mlp_0",
+                "SI": "s_axi_CTRL",
+                "SS": "Reg",
+                "SV": "xilinx.com:hls:snn_mlp:1.0",
+                "TM": "data",
+                "TU": "register"
+            },
+            "V13": {
+                "VT": "AC",
+                "BA": "0x41200000",
+                "HA": "0x4120FFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/processing_system7_0",
+                "MI": "M_AXI_GP0",
+                "MS": "SEG_axi_gpio_0_Reg",
+                "MV": "xilinx.com:ip:processing_system7:5.5",
+                "SX": "/axi_gpio_0",
+                "SI": "S_AXI",
+                "SS": "Reg",
+                "SV": "xilinx.com:ip:axi_gpio:2.0",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V14": {
+                "VT": "AC",
+                "BA": "0x43C00000",
+                "HA": "0x43C0FFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/processing_system7_0",
+                "MI": "M_AXI_GP0",
+                "MS": "SEG_dfx_axi_shutdown_man_0_Reg",
+                "MV": "xilinx.com:ip:processing_system7:5.5",
+                "SX": "/dfx_axi_shutdown_man_0",
+                "SI": "S_AXI_CTRL",
+                "SS": "Reg",
+                "SV": "xilinx.com:ip:dfx_axi_shutdown_manager:1.0",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V15": {
+                "VT": "AC",
+                "BA": "0x00000000C0000000",
+                "HA": "0x00000000C0001FFF",
+                "BP": "C_S_AXI_BASEADDR",
+                "HP": "C_S_AXI_HIGHADDR",
+                "MA": "Data_m_axi_gesture_mem",
+                "MX": "/RM1_CNN_0/gesture_detect_0",
+                "MI": "m_axi_gesture_mem",
+                "MS": "SEG_axi_bram_ctrl_0_Mem0",
+                "MV": "xilinx.com:hls:gesture_detect:1.0",
+                "SX": "/axi_bram_ctrl_0",
+                "SI": "S_AXI",
+                "SS": "Mem0",
+                "SV": "xilinx.com:ip:axi_bram_ctrl:4.1",
+                "TM": "both",
+                "TU": "memory"
+            },
+            "V16": {
+                "VT": "AC",
+                "BA": "0x00000000C0000000",
+                "HA": "0x00000000C0001FFF",
+                "BP": "C_S_AXI_BASEADDR",
+                "HP": "C_S_AXI_HIGHADDR",
+                "MA": "Data_m_axi_gmem",
+                "MX": "/RM1_CNN_0/snn_mlp_0",
+                "MI": "m_axi_gmem",
+                "MS": "SEG_axi_bram_ctrl_0_Mem0",
+                "MV": "xilinx.com:hls:snn_mlp:1.0",
+                "SX": "/axi_bram_ctrl_0",
+                "SI": "S_AXI",
+                "SS": "Mem0",
+                "SV": "xilinx.com:ip:axi_bram_ctrl:4.1",
+                "TM": "both",
+                "TU": "memory"
+            },
+            "V17": {
+                "VT": "APX",
+                "BA": "0x40010000:0x4001FFFF",
+                "SI": "s_axi_CTRL_0"
+            }
+        },
+        "edges": [
+            {
+                "src": "V0",
+                "trg": "V3"
+            },
+            {
+                "src": "V0",
+                "trg": "V4"
+            },
+            {
+                "src": "V0",
+                "trg": "V5"
+            },
+            {
+                "src": "V0",
+                "trg": "V9"
+            },
+            {
+                "src": "V0",
+                "trg": "V10"
+            },
+            {
+                "src": "V0",
+                "trg": "V17"
+            },
+            {
+                "src": "V1",
+                "trg": "V2"
+            },
+            {
+                "src": "V2",
+                "trg": "V6"
+            },
+            {
+                "src": "V2",
+                "trg": "V7",
+                "EH": "10"
+            },
+            {
+                "src": "V2",
+                "trg": "V8"
+            },
+            {
+                "src": "V3",
+                "trg": "V6"
+            },
+            {
+                "src": "V4",
+                "trg": "V7",
+                "EH": "10"
+            },
+            {
+                "src": "V5",
+                "trg": "V8"
+            },
+            {
+                "src": "V11",
+                "trg": "V6",
+                "EH": "6"
+            },
+            {
+                "src": "V12",
+                "trg": "V8",
+                "EH": "14"
+            },
+            {
+                "src": "V13",
+                "trg": "V6",
+                "EH": "6"
+            },
+            {
+                "src": "V13",
+                "trg": "V7",
+                "EH": "10"
+            },
+            {
+                "src": "V13",
+                "trg": "V8",
+                "EH": "14"
+            },
+            {
+                "src": "V14",
+                "trg": "V6",
+                "EH": "6"
+            },
+            {
+                "src": "V14",
+                "trg": "V8",
+                "EH": "14"
+            },
+            {
+                "src": "V15",
+                "trg": "V6",
+                "EH": "6"
+            },
+            {
+                "src": "V15",
+                "trg": "V7",
+                "EH": "10"
+            },
+            {
+                "src": "V16",
+                "trg": "V8",
+                "EH": "14"
+            }
+        ]
+    }
+}

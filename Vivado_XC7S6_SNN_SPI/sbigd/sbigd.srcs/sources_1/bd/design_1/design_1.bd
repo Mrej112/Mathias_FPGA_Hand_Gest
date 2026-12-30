@@ -1,0 +1,2106 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x20C85C0037AB67EB",
+      "device": "xc7s6ftgb196-2",
+      "gen_directory": "../../../../sbigd.gen/sources_1/bd/design_1",
+      "name": "design_1",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2026.1",
+      "validated": "true"
+    },
+    "design_tree": {
+      "axi_bram_ctrl_0": "",
+      "axi_bram_ctrl_0_bram": "",
+      "imu_iir_lite_0": "",
+      "IMU_controller": {
+        "spi_ctrl_0": "",
+        "clock_div_0": "",
+        "ilslice_1": "",
+        "concat_nibbles_0": "",
+        "ilslice_0": "",
+        "Address_handler": {
+          "Addr_ctrl_0": "",
+          "Addr_Counter_0": "",
+          "fsm_intr_0": ""
+        }
+      },
+      "bram_driver": {
+        "ilconstant_1": "",
+        "bram_fpga_driver_0": ""
+      },
+      "windowing_control": {
+        "fsm_intr_1": "",
+        "windower_0": ""
+      },
+      "ilvector_logic_0": "",
+      "UART_TX": {
+        "tx_mod_0": "",
+        "clk_divider_UART_0": ""
+      },
+      "SNN_gest_detect": {
+        "ilvector_logic_1": "",
+        "ilslice_0": "",
+        "snn_mlp_0": ""
+      },
+      "ilvector_logic_1": "",
+      "ilvector_logic_2": "",
+      "ilconcat_0": "",
+      "fsm_intr_0": ""
+    },
+    "ports": {
+      "btn_en": {
+        "direction": "I",
+        "parameters": {
+          "PortType": {
+            "value": "undef",
+            "value_src": "ip_prop"
+          },
+          "PortType.PROP_SRC": {
+            "value": "false",
+            "value_src": "ip_prop"
+          }
+        }
+      },
+      "MOSI": {
+        "direction": "O"
+      },
+      "CS": {
+        "direction": "O"
+      },
+      "SPICLK": {
+        "direction": "O"
+      },
+      "MISO": {
+        "direction": "I"
+      },
+      "sout": {
+        "direction": "O"
+      },
+      "sysclk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "ASSOCIATED_RESET": {
+            "value": "rst",
+            "value_src": "default"
+          },
+          "CLK_DOMAIN": {
+            "value": "design_1_sysclk",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "12000000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "rst": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW"
+          }
+        }
+      },
+      "leds": {
+        "direction": "O",
+        "left": "3",
+        "right": "0",
+        "parameters": {
+          "PortType": {
+            "value": "undef",
+            "value_src": "ip_prop"
+          },
+          "PortType.PROP_SRC": {
+            "value": "false",
+            "value_src": "ip_prop"
+          }
+        }
+      },
+      "sout_gpio": {
+        "direction": "O"
+      },
+      "shift_load_gpio": {
+        "direction": "O",
+        "left": "0",
+        "right": "0",
+        "parameters": {
+          "PortType": {
+            "value": "undef",
+            "value_src": "ip_prop"
+          },
+          "PortType.PROP_SRC": {
+            "value": "false",
+            "value_src": "ip_prop"
+          }
+        }
+      }
+    },
+    "components": {
+      "axi_bram_ctrl_0": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "ip_revision": "14",
+        "xci_name": "design_1_axi_bram_ctrl_0_0",
+        "xci_path": "ip\\design_1_axi_bram_ctrl_0_0\\design_1_axi_bram_ctrl_0_0.xci",
+        "inst_hier_path": "axi_bram_ctrl_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "SINGLE_PORT_BRAM": {
+            "value": "1"
+          }
+        },
+        "interface_ports": {
+          "S_AXI": {
+            "bd_attributes": {
+              "FUNCTION": {
+                "value": "BRAM_CTRL",
+                "value_src": "default"
+              }
+            }
+          }
+        }
+      },
+      "axi_bram_ctrl_0_bram": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "13",
+        "xci_name": "design_1_axi_bram_ctrl_0_bram_0",
+        "xci_path": "ip\\design_1_axi_bram_ctrl_0_bram_0\\design_1_axi_bram_ctrl_0_bram_0.xci",
+        "inst_hier_path": "axi_bram_ctrl_0_bram",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "Enable_32bit_Address": {
+            "value": "true"
+          },
+          "Enable_B": {
+            "value": "Use_ENB_Pin"
+          },
+          "Memory_Type": {
+            "value": "True_Dual_Port_RAM"
+          },
+          "Port_B_Clock": {
+            "value": "100"
+          },
+          "Port_B_Enable_Rate": {
+            "value": "100"
+          },
+          "Port_B_Write_Rate": {
+            "value": "50"
+          },
+          "Register_PortA_Output_of_Memory_Primitives": {
+            "value": "false"
+          },
+          "Register_PortB_Output_of_Memory_Primitives": {
+            "value": "false"
+          },
+          "Use_RSTA_Pin": {
+            "value": "true"
+          },
+          "Use_RSTB_Pin": {
+            "value": "true"
+          },
+          "Write_Depth_A": {
+            "value": "1024"
+          },
+          "Write_Width_A": {
+            "value": "32"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      },
+      "imu_iir_lite_0": {
+        "vlnv": "xilinx.com:module_ref:imu_iir_lite:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_imu_iir_lite_0_0",
+        "xci_path": "ip\\design_1_imu_iir_lite_0_0\\design_1_imu_iir_lite_0_0.xci",
+        "inst_hier_path": "imu_iir_lite_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "imu_iir_lite",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "12000000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_sysclk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "data_in": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "reg_addr_in": {
+            "direction": "I",
+            "left": "2",
+            "right": "0",
+            "parameters": {
+              "PortWidth": {
+                "value": "3",
+                "value_src": "user_prop"
+              }
+            }
+          },
+          "ready_in": {
+            "direction": "I"
+          },
+          "data_out": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "reg_addr_out": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "ready_out": {
+            "direction": "O"
+          },
+          "overflow": {
+            "direction": "O"
+          }
+        }
+      },
+      "IMU_controller": {
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "MISO_0": {
+            "direction": "I"
+          },
+          "MOSI_0": {
+            "direction": "O"
+          },
+          "CS_0": {
+            "direction": "O"
+          },
+          "SPICLK_0": {
+            "direction": "O"
+          },
+          "reg_addr": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "clk1": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "ready_out": {
+            "direction": "O"
+          },
+          "data_out": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          }
+        },
+        "components": {
+          "spi_ctrl_0": {
+            "vlnv": "xilinx.com:module_ref:spi_ctrl:1.0",
+            "ip_revision": "1",
+            "xci_name": "design_1_spi_ctrl_0_1",
+            "xci_path": "ip\\design_1_spi_ctrl_0_1\\design_1_spi_ctrl_0_1.xci",
+            "inst_hier_path": "IMU_controller/spi_ctrl_0",
+            "has_run_ip_tcl": "true",
+            "reference_info": {
+              "ref_type": "hdl",
+              "ref_name": "spi_ctrl",
+              "boundary_crc": "0x0"
+            },
+            "ports": {
+              "clk": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_RESET": {
+                    "value": "rst",
+                    "value_src": "constant"
+                  },
+                  "FREQ_HZ": {
+                    "value": "12000000",
+                    "value_src": "user_prop"
+                  },
+                  "CLK_DOMAIN": {
+                    "value": "design_1_sysclk",
+                    "value_src": "default_prop"
+                  }
+                }
+              },
+              "clk_slow": {
+                "direction": "I"
+              },
+              "rst": {
+                "type": "rst",
+                "direction": "I",
+                "parameters": {
+                  "POLARITY": {
+                    "value": "ACTIVE_HIGH",
+                    "value_src": "ip_prop"
+                  }
+                }
+              },
+              "sleep_in": {
+                "direction": "I"
+              },
+              "addr_in": {
+                "direction": "I",
+                "left": "7",
+                "right": "0"
+              },
+              "data_out": {
+                "direction": "O",
+                "left": "7",
+                "right": "0"
+              },
+              "data_ready": {
+                "direction": "O"
+              },
+              "MISO": {
+                "direction": "I"
+              },
+              "MOSI": {
+                "direction": "O"
+              },
+              "CS": {
+                "direction": "O"
+              },
+              "SPICLK": {
+                "direction": "O"
+              }
+            }
+          },
+          "clock_div_0": {
+            "vlnv": "xilinx.com:module_ref:clock_div:1.0",
+            "ip_revision": "1",
+            "xci_name": "design_1_clock_div_0_0",
+            "xci_path": "ip\\design_1_clock_div_0_0\\design_1_clock_div_0_0.xci",
+            "inst_hier_path": "IMU_controller/clock_div_0",
+            "has_run_ip_tcl": "true",
+            "parameters": {
+              "DESIRED_FREQ": {
+                "value": "1200000"
+              },
+              "MAIN_CLK_FREQ": {
+                "value": "12000000"
+              }
+            },
+            "reference_info": {
+              "ref_type": "hdl",
+              "ref_name": "clock_div",
+              "boundary_crc": "0x0"
+            },
+            "ports": {
+              "clk": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_RESET": {
+                    "value": "rst",
+                    "value_src": "constant"
+                  },
+                  "FREQ_HZ": {
+                    "value": "12000000",
+                    "value_src": "user_prop"
+                  },
+                  "CLK_DOMAIN": {
+                    "value": "design_1_sysclk",
+                    "value_src": "default_prop"
+                  }
+                }
+              },
+              "rst": {
+                "type": "rst",
+                "direction": "I",
+                "parameters": {
+                  "POLARITY": {
+                    "value": "ACTIVE_HIGH",
+                    "value_src": "ip_prop"
+                  }
+                }
+              },
+              "out_clk_div": {
+                "direction": "O"
+              }
+            }
+          },
+          "ilslice_1": {
+            "vlnv": "xilinx.com:inline_hdl:ilslice:1.0",
+            "parameters": {
+              "DIN_FROM": {
+                "value": "3"
+              },
+              "DIN_TO": {
+                "value": "1"
+              },
+              "DIN_WIDTH": {
+                "value": "4"
+              }
+            }
+          },
+          "concat_nibbles_0": {
+            "vlnv": "xilinx.com:module_ref:concat_nibbles:1.0",
+            "ip_revision": "1",
+            "xci_name": "design_1_concat_nibbles_0_0",
+            "xci_path": "ip\\design_1_concat_nibbles_0_0\\design_1_concat_nibbles_0_0.xci",
+            "inst_hier_path": "IMU_controller/concat_nibbles_0",
+            "has_run_ip_tcl": "true",
+            "reference_info": {
+              "ref_type": "hdl",
+              "ref_name": "concat_nibbles",
+              "boundary_crc": "0x0"
+            },
+            "ports": {
+              "clk": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_RESET": {
+                    "value": "rst",
+                    "value_src": "constant"
+                  },
+                  "FREQ_HZ": {
+                    "value": "12000000",
+                    "value_src": "user_prop"
+                  },
+                  "CLK_DOMAIN": {
+                    "value": "design_1_sysclk",
+                    "value_src": "default_prop"
+                  }
+                }
+              },
+              "rst": {
+                "type": "rst",
+                "direction": "I",
+                "parameters": {
+                  "POLARITY": {
+                    "value": "ACTIVE_HIGH",
+                    "value_src": "ip_prop"
+                  }
+                }
+              },
+              "addr_cnt_parity": {
+                "direction": "I",
+                "parameters": {
+                  "PortWidth": {
+                    "value": "1",
+                    "value_src": "user_prop"
+                  }
+                }
+              },
+              "ready_in": {
+                "direction": "I"
+              },
+              "data_in": {
+                "direction": "I",
+                "left": "7",
+                "right": "0"
+              },
+              "ready_out": {
+                "direction": "O"
+              },
+              "data_out": {
+                "direction": "O",
+                "left": "15",
+                "right": "0"
+              }
+            }
+          },
+          "ilslice_0": {
+            "vlnv": "xilinx.com:inline_hdl:ilslice:1.0",
+            "parameters": {
+              "DIN_WIDTH": {
+                "value": "4"
+              }
+            }
+          },
+          "Address_handler": {
+            "ports": {
+              "clk": {
+                "type": "clk",
+                "direction": "I"
+              },
+              "addr": {
+                "direction": "O",
+                "left": "3",
+                "right": "0"
+              },
+              "dout": {
+                "direction": "O",
+                "left": "7",
+                "right": "0"
+              },
+              "rst": {
+                "type": "rst",
+                "direction": "I"
+              },
+              "sleep_out": {
+                "direction": "O"
+              },
+              "strobe": {
+                "direction": "I"
+              }
+            },
+            "components": {
+              "Addr_ctrl_0": {
+                "vlnv": "xilinx.com:module_ref:Addr_ctrl:1.0",
+                "ip_revision": "1",
+                "xci_name": "design_1_Addr_ctrl_0_0",
+                "xci_path": "ip\\design_1_Addr_ctrl_0_0\\design_1_Addr_ctrl_0_0.xci",
+                "inst_hier_path": "IMU_controller/Address_handler/Addr_ctrl_0",
+                "has_run_ip_tcl": "true",
+                "reference_info": {
+                  "ref_type": "hdl",
+                  "ref_name": "Addr_ctrl",
+                  "boundary_crc": "0x0"
+                },
+                "ports": {
+                  "clk": {
+                    "type": "clk",
+                    "direction": "I",
+                    "parameters": {
+                      "FREQ_HZ": {
+                        "value": "12000000",
+                        "value_src": "user_prop"
+                      },
+                      "CLK_DOMAIN": {
+                        "value": "design_1_sysclk",
+                        "value_src": "default_prop"
+                      }
+                    }
+                  },
+                  "addr": {
+                    "direction": "I",
+                    "left": "3",
+                    "right": "0"
+                  },
+                  "dout": {
+                    "direction": "O",
+                    "left": "7",
+                    "right": "0"
+                  }
+                }
+              },
+              "Addr_Counter_0": {
+                "vlnv": "xilinx.com:module_ref:Addr_Counter:1.0",
+                "ip_revision": "1",
+                "xci_name": "design_1_Addr_Counter_0_0",
+                "xci_path": "ip\\design_1_Addr_Counter_0_0\\design_1_Addr_Counter_0_0.xci",
+                "inst_hier_path": "IMU_controller/Address_handler/Addr_Counter_0",
+                "has_run_ip_tcl": "true",
+                "parameters": {
+                  "INPUT_CLK_FREQ": {
+                    "value": "12000000"
+                  },
+                  "SAMPLE_FREQ_LIMIT": {
+                    "value": "104"
+                  }
+                },
+                "reference_info": {
+                  "ref_type": "hdl",
+                  "ref_name": "Addr_Counter",
+                  "boundary_crc": "0x0"
+                },
+                "ports": {
+                  "clk": {
+                    "type": "clk",
+                    "direction": "I",
+                    "parameters": {
+                      "ASSOCIATED_RESET": {
+                        "value": "rst",
+                        "value_src": "constant"
+                      },
+                      "FREQ_HZ": {
+                        "value": "12000000",
+                        "value_src": "user_prop"
+                      },
+                      "CLK_DOMAIN": {
+                        "value": "design_1_sysclk",
+                        "value_src": "default_prop"
+                      }
+                    }
+                  },
+                  "rst": {
+                    "type": "rst",
+                    "direction": "I",
+                    "parameters": {
+                      "POLARITY": {
+                        "value": "ACTIVE_HIGH",
+                        "value_src": "ip_prop"
+                      }
+                    }
+                  },
+                  "sleep_out": {
+                    "direction": "O"
+                  },
+                  "en": {
+                    "direction": "I",
+                    "parameters": {
+                      "SENSITIVITY": {
+                        "value": "LEVEL_HIGH",
+                        "value_src": "const_prop"
+                      },
+                      "PortWidth": {
+                        "value": "1",
+                        "value_src": "default_prop"
+                      }
+                    }
+                  },
+                  "addr": {
+                    "direction": "O",
+                    "left": "3",
+                    "right": "0"
+                  }
+                }
+              },
+              "fsm_intr_0": {
+                "vlnv": "xilinx.com:module_ref:fsm_intr:1.0",
+                "ip_revision": "1",
+                "xci_name": "design_1_fsm_intr_0_0",
+                "xci_path": "ip\\design_1_fsm_intr_0_0\\design_1_fsm_intr_0_0.xci",
+                "inst_hier_path": "IMU_controller/Address_handler/fsm_intr_0",
+                "has_run_ip_tcl": "true",
+                "reference_info": {
+                  "ref_type": "hdl",
+                  "ref_name": "fsm_intr",
+                  "boundary_crc": "0x0"
+                },
+                "ports": {
+                  "clk": {
+                    "type": "clk",
+                    "direction": "I",
+                    "parameters": {
+                      "ASSOCIATED_RESET": {
+                        "value": "rst",
+                        "value_src": "constant"
+                      },
+                      "FREQ_HZ": {
+                        "value": "12000000",
+                        "value_src": "user_prop"
+                      },
+                      "CLK_DOMAIN": {
+                        "value": "design_1_sysclk",
+                        "value_src": "default_prop"
+                      }
+                    }
+                  },
+                  "rst": {
+                    "type": "rst",
+                    "direction": "I",
+                    "parameters": {
+                      "POLARITY": {
+                        "value": "ACTIVE_HIGH",
+                        "value_src": "ip_prop"
+                      }
+                    }
+                  },
+                  "strobe": {
+                    "direction": "I"
+                  },
+                  "intr": {
+                    "type": "intr",
+                    "direction": "O",
+                    "parameters": {
+                      "SENSITIVITY": {
+                        "value": "LEVEL_HIGH",
+                        "value_src": "constant"
+                      },
+                      "PortWidth": {
+                        "value": "1",
+                        "value_src": "default_prop"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "nets": {
+              "Addr_Counter_0_addr": {
+                "ports": [
+                  "Addr_Counter_0/addr",
+                  "addr",
+                  "Addr_ctrl_0/addr"
+                ]
+              },
+              "Addr_Counter_0_sleep_out": {
+                "ports": [
+                  "Addr_Counter_0/sleep_out",
+                  "sleep_out"
+                ]
+              },
+              "Addr_ctrl_0_dout": {
+                "ports": [
+                  "Addr_ctrl_0/dout",
+                  "dout"
+                ]
+              },
+              "Net": {
+                "ports": [
+                  "rst",
+                  "fsm_intr_0/rst",
+                  "Addr_Counter_0/rst"
+                ]
+              },
+              "Net1": {
+                "ports": [
+                  "clk",
+                  "fsm_intr_0/clk",
+                  "Addr_ctrl_0/clk",
+                  "Addr_Counter_0/clk"
+                ]
+              },
+              "fsm_intr_0_intr": {
+                "ports": [
+                  "fsm_intr_0/intr",
+                  "Addr_Counter_0/en"
+                ]
+              },
+              "spi_ctrl_0_data_ready": {
+                "ports": [
+                  "strobe",
+                  "fsm_intr_0/strobe"
+                ]
+              }
+            }
+          }
+        },
+        "nets": {
+          "Addr_Counter_0_addr": {
+            "ports": [
+              "Address_handler/addr",
+              "ilslice_0/Din",
+              "ilslice_1/Din"
+            ]
+          },
+          "Addr_Counter_0_sleep_out": {
+            "ports": [
+              "Address_handler/sleep_out",
+              "spi_ctrl_0/sleep_in"
+            ]
+          },
+          "Addr_ctrl_0_dout": {
+            "ports": [
+              "Address_handler/dout",
+              "spi_ctrl_0/addr_in"
+            ]
+          },
+          "MISO_0_1": {
+            "ports": [
+              "MISO_0",
+              "spi_ctrl_0/MISO"
+            ]
+          },
+          "Net": {
+            "ports": [
+              "rst",
+              "clock_div_0/rst",
+              "Address_handler/rst",
+              "concat_nibbles_0/rst",
+              "spi_ctrl_0/rst"
+            ]
+          },
+          "Net1": {
+            "ports": [
+              "clk",
+              "clock_div_0/clk",
+              "Address_handler/clk",
+              "spi_ctrl_0/clk"
+            ]
+          },
+          "Net3": {
+            "ports": [
+              "clk1",
+              "concat_nibbles_0/clk"
+            ]
+          },
+          "clock_div_0_out_clk_div": {
+            "ports": [
+              "clock_div_0/out_clk_div",
+              "spi_ctrl_0/clk_slow"
+            ]
+          },
+          "concat_nibbles_0_data_out": {
+            "ports": [
+              "concat_nibbles_0/data_out",
+              "data_out"
+            ]
+          },
+          "concat_nibbles_0_ready_out": {
+            "ports": [
+              "concat_nibbles_0/ready_out",
+              "ready_out"
+            ]
+          },
+          "ilslice_0_Dout": {
+            "ports": [
+              "ilslice_0/Dout",
+              "concat_nibbles_0/addr_cnt_parity"
+            ]
+          },
+          "ilslice_1_Dout": {
+            "ports": [
+              "ilslice_1/Dout",
+              "reg_addr"
+            ]
+          },
+          "spi_ctrl_0_CS": {
+            "ports": [
+              "spi_ctrl_0/CS",
+              "CS_0"
+            ]
+          },
+          "spi_ctrl_0_MOSI": {
+            "ports": [
+              "spi_ctrl_0/MOSI",
+              "MOSI_0"
+            ]
+          },
+          "spi_ctrl_0_SPICLK": {
+            "ports": [
+              "spi_ctrl_0/SPICLK",
+              "SPICLK_0"
+            ]
+          },
+          "spi_ctrl_0_data_out": {
+            "ports": [
+              "spi_ctrl_0/data_out",
+              "concat_nibbles_0/data_in"
+            ]
+          },
+          "spi_ctrl_0_data_ready": {
+            "ports": [
+              "spi_ctrl_0/data_ready",
+              "concat_nibbles_0/ready_in",
+              "Address_handler/strobe"
+            ]
+          }
+        }
+      },
+      "bram_driver": {
+        "ports": {
+          "dout": {
+            "direction": "O",
+            "left": "0",
+            "right": "0"
+          },
+          "clk": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "addr_in": {
+            "direction": "I",
+            "left": "29",
+            "right": "0"
+          },
+          "data_in": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "data_ready": {
+            "direction": "I"
+          },
+          "addr_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "data_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "we_out": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          }
+        },
+        "components": {
+          "ilconstant_1": {
+            "vlnv": "xilinx.com:inline_hdl:ilconstant:1.0"
+          },
+          "bram_fpga_driver_0": {
+            "vlnv": "xilinx.com:module_ref:bram_fpga_driver:1.0",
+            "ip_revision": "1",
+            "xci_name": "design_1_bram_fpga_driver_0_0",
+            "xci_path": "ip\\design_1_bram_fpga_driver_0_0\\design_1_bram_fpga_driver_0_0.xci",
+            "inst_hier_path": "bram_driver/bram_fpga_driver_0",
+            "has_run_ip_tcl": "true",
+            "reference_info": {
+              "ref_type": "hdl",
+              "ref_name": "bram_fpga_driver",
+              "boundary_crc": "0x0"
+            },
+            "ports": {
+              "clk": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_RESET": {
+                    "value": "rst",
+                    "value_src": "constant"
+                  },
+                  "FREQ_HZ": {
+                    "value": "12000000",
+                    "value_src": "user_prop"
+                  },
+                  "CLK_DOMAIN": {
+                    "value": "design_1_sysclk",
+                    "value_src": "default_prop"
+                  }
+                }
+              },
+              "rst": {
+                "type": "rst",
+                "direction": "I",
+                "parameters": {
+                  "POLARITY": {
+                    "value": "ACTIVE_HIGH",
+                    "value_src": "ip_prop"
+                  }
+                }
+              },
+              "addr_in": {
+                "direction": "I",
+                "left": "29",
+                "right": "0"
+              },
+              "data_in": {
+                "direction": "I",
+                "left": "15",
+                "right": "0"
+              },
+              "data_ready": {
+                "direction": "I"
+              },
+              "we": {
+                "direction": "O",
+                "left": "3",
+                "right": "0"
+              },
+              "addr_out": {
+                "direction": "O",
+                "left": "31",
+                "right": "0"
+              },
+              "data_out": {
+                "direction": "O",
+                "left": "31",
+                "right": "0"
+              }
+            }
+          }
+        },
+        "nets": {
+          "Net": {
+            "ports": [
+              "rst",
+              "bram_fpga_driver_0/rst"
+            ]
+          },
+          "Net1": {
+            "ports": [
+              "clk",
+              "bram_fpga_driver_0/clk"
+            ]
+          },
+          "bram_fpga_driver_0_addr_out": {
+            "ports": [
+              "bram_fpga_driver_0/addr_out",
+              "addr_out"
+            ]
+          },
+          "bram_fpga_driver_0_data_out": {
+            "ports": [
+              "bram_fpga_driver_0/data_out",
+              "data_out"
+            ]
+          },
+          "bram_fpga_driver_0_we": {
+            "ports": [
+              "bram_fpga_driver_0/we",
+              "we_out"
+            ]
+          },
+          "ilconstant_1_dout": {
+            "ports": [
+              "ilconstant_1/dout",
+              "dout"
+            ]
+          },
+          "windower_0_addr_out": {
+            "ports": [
+              "addr_in",
+              "bram_fpga_driver_0/addr_in"
+            ]
+          },
+          "windower_0_data_out": {
+            "ports": [
+              "data_in",
+              "bram_fpga_driver_0/data_in"
+            ]
+          },
+          "windower_0_ready_out": {
+            "ports": [
+              "data_ready",
+              "bram_fpga_driver_0/data_ready"
+            ]
+          }
+        }
+      },
+      "windowing_control": {
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "btn_en": {
+            "direction": "I"
+          },
+          "ready_in": {
+            "direction": "I"
+          },
+          "ready_out": {
+            "direction": "O"
+          },
+          "data_in": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "data_out": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "reg_addr_in": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "addr_out": {
+            "direction": "O",
+            "left": "29",
+            "right": "0"
+          },
+          "window_done": {
+            "direction": "O"
+          }
+        },
+        "components": {
+          "fsm_intr_1": {
+            "vlnv": "xilinx.com:module_ref:fsm_intr:1.0",
+            "ip_revision": "1",
+            "xci_name": "design_1_fsm_intr_1_0",
+            "xci_path": "ip\\design_1_fsm_intr_1_0\\design_1_fsm_intr_1_0.xci",
+            "inst_hier_path": "windowing_control/fsm_intr_1",
+            "has_run_ip_tcl": "true",
+            "reference_info": {
+              "ref_type": "hdl",
+              "ref_name": "fsm_intr",
+              "boundary_crc": "0x0"
+            },
+            "ports": {
+              "clk": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_RESET": {
+                    "value": "rst",
+                    "value_src": "constant"
+                  },
+                  "FREQ_HZ": {
+                    "value": "12000000",
+                    "value_src": "user_prop"
+                  },
+                  "CLK_DOMAIN": {
+                    "value": "design_1_sysclk",
+                    "value_src": "default_prop"
+                  }
+                }
+              },
+              "rst": {
+                "type": "rst",
+                "direction": "I",
+                "parameters": {
+                  "POLARITY": {
+                    "value": "ACTIVE_HIGH",
+                    "value_src": "ip_prop"
+                  }
+                }
+              },
+              "strobe": {
+                "direction": "I",
+                "parameters": {
+                  "PortType": {
+                    "value": "undef",
+                    "value_src": "ip_prop"
+                  },
+                  "PortType.PROP_SRC": {
+                    "value": "false",
+                    "value_src": "ip_prop"
+                  }
+                }
+              },
+              "intr": {
+                "type": "intr",
+                "direction": "O",
+                "parameters": {
+                  "SENSITIVITY": {
+                    "value": "LEVEL_HIGH",
+                    "value_src": "constant"
+                  },
+                  "PortWidth": {
+                    "value": "1",
+                    "value_src": "default_prop"
+                  }
+                }
+              }
+            }
+          },
+          "windower_0": {
+            "vlnv": "xilinx.com:module_ref:windower:1.0",
+            "ip_revision": "1",
+            "xci_name": "design_1_windower_0_0",
+            "xci_path": "ip\\design_1_windower_0_0\\design_1_windower_0_0.xci",
+            "inst_hier_path": "windowing_control/windower_0",
+            "has_run_ip_tcl": "true",
+            "parameters": {
+              "CLK_PERIOD_NS": {
+                "value": "83"
+              }
+            },
+            "reference_info": {
+              "ref_type": "hdl",
+              "ref_name": "windower",
+              "boundary_crc": "0x0"
+            },
+            "ports": {
+              "clk": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_RESET": {
+                    "value": "rst",
+                    "value_src": "constant"
+                  },
+                  "FREQ_HZ": {
+                    "value": "12000000",
+                    "value_src": "user_prop"
+                  },
+                  "CLK_DOMAIN": {
+                    "value": "design_1_sysclk",
+                    "value_src": "default_prop"
+                  }
+                }
+              },
+              "rst": {
+                "type": "rst",
+                "direction": "I",
+                "parameters": {
+                  "POLARITY": {
+                    "value": "ACTIVE_HIGH",
+                    "value_src": "ip_prop"
+                  }
+                }
+              },
+              "btn_en": {
+                "direction": "I",
+                "parameters": {
+                  "SENSITIVITY": {
+                    "value": "LEVEL_HIGH",
+                    "value_src": "const_prop"
+                  },
+                  "PortWidth": {
+                    "value": "1",
+                    "value_src": "default_prop"
+                  }
+                }
+              },
+              "ready_in": {
+                "direction": "I"
+              },
+              "ready_out": {
+                "direction": "O"
+              },
+              "data_in": {
+                "direction": "I",
+                "left": "15",
+                "right": "0"
+              },
+              "data_out": {
+                "direction": "O",
+                "left": "15",
+                "right": "0"
+              },
+              "reg_addr_in": {
+                "direction": "I",
+                "left": "2",
+                "right": "0"
+              },
+              "addr_out": {
+                "direction": "O",
+                "left": "29",
+                "right": "0"
+              },
+              "window_done": {
+                "direction": "O",
+                "parameters": {
+                  "PortType": {
+                    "value": "undef",
+                    "value_src": "ip_prop"
+                  },
+                  "PortType.PROP_SRC": {
+                    "value": "false",
+                    "value_src": "ip_prop"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nets": {
+          "Net2": {
+            "ports": [
+              "rst",
+              "windower_0/rst",
+              "fsm_intr_1/rst"
+            ]
+          },
+          "Net3": {
+            "ports": [
+              "clk",
+              "windower_0/clk",
+              "fsm_intr_1/clk"
+            ]
+          },
+          "btn_en_0_1": {
+            "ports": [
+              "btn_en",
+              "fsm_intr_1/strobe"
+            ]
+          },
+          "fsm_intr_1_intr": {
+            "ports": [
+              "fsm_intr_1/intr",
+              "windower_0/btn_en"
+            ]
+          },
+          "imu_iir_lite_0_data_out": {
+            "ports": [
+              "data_in",
+              "windower_0/data_in"
+            ]
+          },
+          "imu_iir_lite_0_ready_out": {
+            "ports": [
+              "ready_in",
+              "windower_0/ready_in"
+            ]
+          },
+          "imu_iir_lite_0_reg_addr_out": {
+            "ports": [
+              "reg_addr_in",
+              "windower_0/reg_addr_in"
+            ]
+          },
+          "windower_0_addr_out": {
+            "ports": [
+              "windower_0/addr_out",
+              "addr_out"
+            ]
+          },
+          "windower_0_data_out": {
+            "ports": [
+              "windower_0/data_out",
+              "data_out"
+            ]
+          },
+          "windower_0_ready_out": {
+            "ports": [
+              "windower_0/ready_out",
+              "ready_out"
+            ]
+          },
+          "windower_0_window_done": {
+            "ports": [
+              "windower_0/window_done",
+              "window_done"
+            ]
+          }
+        }
+      },
+      "ilvector_logic_0": {
+        "vlnv": "xilinx.com:inline_hdl:ilvector_logic:1.0",
+        "parameters": {
+          "C_OPERATION": {
+            "value": "not"
+          },
+          "C_SIZE": {
+            "value": "1"
+          }
+        }
+      },
+      "UART_TX": {
+        "ports": {
+          "data_in": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "shift_load": {
+            "direction": "I"
+          },
+          "sout": {
+            "direction": "O"
+          },
+          "clk": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          }
+        },
+        "components": {
+          "tx_mod_0": {
+            "vlnv": "xilinx.com:module_ref:tx_mod:1.0",
+            "ip_revision": "1",
+            "xci_name": "design_1_tx_mod_0_1",
+            "xci_path": "ip\\design_1_tx_mod_0_1\\design_1_tx_mod_0_1.xci",
+            "inst_hier_path": "UART_TX/tx_mod_0",
+            "has_run_ip_tcl": "true",
+            "reference_info": {
+              "ref_type": "hdl",
+              "ref_name": "tx_mod",
+              "boundary_crc": "0x0"
+            },
+            "ports": {
+              "sysclk": {
+                "direction": "I",
+                "parameters": {
+                  "FREQ_HZ": {
+                    "value": "12000000",
+                    "value_src": "user_prop"
+                  },
+                  "PHASE": {
+                    "value": "0.0",
+                    "value_src": "default_prop"
+                  },
+                  "CLK_DOMAIN": {
+                    "value": "design_1_sysclk",
+                    "value_src": "default_prop"
+                  }
+                }
+              },
+              "clkfast": {
+                "direction": "I"
+              },
+              "data_in": {
+                "direction": "I",
+                "left": "7",
+                "right": "0",
+                "parameters": {
+                  "PortWidth": {
+                    "value": "8",
+                    "value_src": "user_prop"
+                  }
+                }
+              },
+              "rst": {
+                "type": "rst",
+                "direction": "I",
+                "parameters": {
+                  "POLARITY": {
+                    "value": "ACTIVE_HIGH",
+                    "value_src": "ip_prop"
+                  }
+                }
+              },
+              "shift_load": {
+                "direction": "I",
+                "parameters": {
+                  "PortType": {
+                    "value": "undef",
+                    "value_src": "ip_prop"
+                  },
+                  "PortType.PROP_SRC": {
+                    "value": "false",
+                    "value_src": "ip_prop"
+                  }
+                }
+              },
+              "sout": {
+                "direction": "O"
+              },
+              "xmitmt": {
+                "direction": "O"
+              }
+            }
+          },
+          "clk_divider_UART_0": {
+            "vlnv": "xilinx.com:module_ref:clk_divider_UART:1.0",
+            "ip_revision": "1",
+            "xci_name": "design_1_clk_divider_UART_0_1",
+            "xci_path": "ip\\design_1_clk_divider_UART_0_1\\design_1_clk_divider_UART_0_1.xci",
+            "inst_hier_path": "UART_TX/clk_divider_UART_0",
+            "has_run_ip_tcl": "true",
+            "reference_info": {
+              "ref_type": "hdl",
+              "ref_name": "clk_divider_UART",
+              "boundary_crc": "0x0"
+            },
+            "ports": {
+              "clk": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_RESET": {
+                    "value": "rst",
+                    "value_src": "constant"
+                  },
+                  "FREQ_HZ": {
+                    "value": "12000000",
+                    "value_src": "user_prop"
+                  },
+                  "CLK_DOMAIN": {
+                    "value": "design_1_sysclk",
+                    "value_src": "default_prop"
+                  }
+                }
+              },
+              "rst": {
+                "type": "rst",
+                "direction": "I",
+                "parameters": {
+                  "POLARITY": {
+                    "value": "ACTIVE_HIGH",
+                    "value_src": "ip_prop"
+                  }
+                }
+              },
+              "clk_div": {
+                "direction": "O"
+              }
+            }
+          }
+        },
+        "nets": {
+          "Net3": {
+            "ports": [
+              "clk",
+              "clk_divider_UART_0/clk",
+              "tx_mod_0/sysclk"
+            ]
+          },
+          "Net4": {
+            "ports": [
+              "rst",
+              "clk_divider_UART_0/rst",
+              "tx_mod_0/rst"
+            ]
+          },
+          "clk_divider_UART_0_clk_div": {
+            "ports": [
+              "clk_divider_UART_0/clk_div",
+              "tx_mod_0/clkfast"
+            ]
+          },
+          "ilslice_0_Dout": {
+            "ports": [
+              "data_in",
+              "tx_mod_0/data_in"
+            ]
+          },
+          "ilvector_logic_1_Res": {
+            "ports": [
+              "shift_load",
+              "tx_mod_0/shift_load"
+            ]
+          },
+          "tx_mod_0_sout": {
+            "ports": [
+              "tx_mod_0/sout",
+              "sout"
+            ]
+          }
+        }
+      },
+      "SNN_gest_detect": {
+        "interface_ports": {
+          "m_axi_gmem": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+          }
+        },
+        "ports": {
+          "pred_ready": {
+            "direction": "O",
+            "left": "0",
+            "right": "0"
+          },
+          "prediction": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "ap_clk": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "ap_rst_n": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "start_engine": {
+            "direction": "I"
+          },
+          "prediction_ap_vld": {
+            "direction": "O"
+          },
+          "ap_done": {
+            "direction": "O"
+          },
+          "ap_idle": {
+            "direction": "O"
+          }
+        },
+        "components": {
+          "ilvector_logic_1": {
+            "vlnv": "xilinx.com:inline_hdl:ilvector_logic:1.0",
+            "parameters": {
+              "C_SIZE": {
+                "value": "1"
+              }
+            }
+          },
+          "ilslice_0": {
+            "vlnv": "xilinx.com:inline_hdl:ilslice:1.0",
+            "parameters": {
+              "DIN_FROM": {
+                "value": "7"
+              }
+            }
+          },
+          "snn_mlp_0": {
+            "vlnv": "xilinx.com:hls:snn_mlp:1.0",
+            "ip_revision": "2114919424",
+            "xci_name": "design_1_snn_mlp_0_0",
+            "xci_path": "ip\\design_1_snn_mlp_0_0\\design_1_snn_mlp_0_0.xci",
+            "inst_hier_path": "SNN_gest_detect/snn_mlp_0",
+            "has_run_ip_tcl": "true",
+            "interface_ports": {
+              "m_axi_gmem": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "END_POINT",
+                    "value_src": "auto"
+                  }
+                },
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Master",
+                "address_space_ref": "Data_m_axi_gmem",
+                "base_address": {
+                  "minimum": "0x00000000",
+                  "maximum": "0xFFFFFFFFFFFFFFFF",
+                  "width": "64"
+                }
+              }
+            },
+            "addressing": {
+              "address_spaces": {
+                "Data_m_axi_gmem": {
+                  "range": "16E",
+                  "width": "64"
+                }
+              }
+            }
+          }
+        },
+        "interface_nets": {
+          "snn_mlp_0_m_axi_gmem": {
+            "interface_ports": [
+              "m_axi_gmem",
+              "snn_mlp_0/m_axi_gmem"
+            ]
+          }
+        },
+        "nets": {
+          "ap_clk_1": {
+            "ports": [
+              "ap_clk",
+              "snn_mlp_0/ap_clk"
+            ]
+          },
+          "ap_rst_n_1": {
+            "ports": [
+              "ap_rst_n",
+              "snn_mlp_0/ap_rst_n"
+            ]
+          },
+          "ilslice_0_Dout": {
+            "ports": [
+              "ilslice_0/Dout",
+              "prediction"
+            ]
+          },
+          "ilvector_logic_1_Res": {
+            "ports": [
+              "ilvector_logic_1/Res",
+              "pred_ready"
+            ]
+          },
+          "snn_mlp_0_ap_done": {
+            "ports": [
+              "snn_mlp_0/ap_done",
+              "ilvector_logic_1/Op1",
+              "ap_done"
+            ]
+          },
+          "snn_mlp_0_ap_idle": {
+            "ports": [
+              "snn_mlp_0/ap_idle",
+              "ap_idle"
+            ]
+          },
+          "snn_mlp_0_prediction": {
+            "ports": [
+              "snn_mlp_0/prediction",
+              "ilslice_0/Din"
+            ]
+          },
+          "snn_mlp_0_prediction_ap_vld": {
+            "ports": [
+              "snn_mlp_0/prediction_ap_vld",
+              "ilvector_logic_1/Op2"
+            ]
+          },
+          "start_engine_1": {
+            "ports": [
+              "start_engine",
+              "snn_mlp_0/ap_start"
+            ]
+          }
+        }
+      },
+      "ilvector_logic_1": {
+        "vlnv": "xilinx.com:inline_hdl:ilvector_logic:1.0",
+        "parameters": {
+          "C_OPERATION": {
+            "value": "not"
+          },
+          "C_SIZE": {
+            "value": "4"
+          }
+        }
+      },
+      "ilvector_logic_2": {
+        "vlnv": "xilinx.com:inline_hdl:ilvector_logic:1.0",
+        "parameters": {
+          "C_OPERATION": {
+            "value": "not"
+          },
+          "C_SIZE": {
+            "value": "1"
+          }
+        }
+      },
+      "ilconcat_0": {
+        "vlnv": "xilinx.com:inline_hdl:ilconcat:1.0",
+        "parameters": {
+          "IN0_WIDTH": {
+            "value": "1",
+            "value_src": "propagated",
+            "value_mode": "auto"
+          },
+          "IN1_WIDTH": {
+            "value": "1",
+            "value_src": "propagated",
+            "value_mode": "auto"
+          },
+          "IN2_WIDTH": {
+            "value": "1",
+            "value_src": "propagated",
+            "value_mode": "auto"
+          },
+          "IN3_WIDTH": {
+            "value": "1",
+            "value_src": "propagated",
+            "value_mode": "auto"
+          },
+          "NUM_PORTS": {
+            "value": "4"
+          }
+        }
+      },
+      "fsm_intr_0": {
+        "vlnv": "xilinx.com:module_ref:fsm_intr:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_fsm_intr_0_1",
+        "xci_path": "ip\\design_1_fsm_intr_0_1\\design_1_fsm_intr_0_1.xci",
+        "inst_hier_path": "fsm_intr_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "fsm_intr",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "12000000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_sysclk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "strobe": {
+            "direction": "I",
+            "parameters": {
+              "PortType": {
+                "value": "undef",
+                "value_src": "ip_prop"
+              },
+              "PortType.PROP_SRC": {
+                "value": "false",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "intr": {
+            "type": "intr",
+            "direction": "O",
+            "parameters": {
+              "SENSITIVITY": {
+                "value": "LEVEL_HIGH",
+                "value_src": "constant"
+              },
+              "PortWidth": {
+                "value": "1",
+                "value_src": "default_prop"
+              }
+            }
+          }
+        }
+      }
+    },
+    "interface_nets": {
+      "axi_bram_ctrl_0_BRAM_PORTA": {
+        "interface_ports": [
+          "axi_bram_ctrl_0_bram/BRAM_PORTA",
+          "axi_bram_ctrl_0/BRAM_PORTA"
+        ]
+      },
+      "snn_mlp_0_m_axi_gmem": {
+        "interface_ports": [
+          "SNN_gest_detect/m_axi_gmem",
+          "axi_bram_ctrl_0/S_AXI"
+        ]
+      }
+    },
+    "nets": {
+      "MISO_0_1": {
+        "ports": [
+          "MISO",
+          "IMU_controller/MISO_0"
+        ]
+      },
+      "Net3": {
+        "ports": [
+          "sysclk",
+          "IMU_controller/clk1",
+          "windowing_control/clk",
+          "UART_TX/clk",
+          "SNN_gest_detect/ap_clk",
+          "imu_iir_lite_0/clk",
+          "IMU_controller/clk",
+          "bram_driver/clk",
+          "fsm_intr_0/clk",
+          "axi_bram_ctrl_0/s_axi_aclk",
+          "axi_bram_ctrl_0_bram/clkb"
+        ]
+      },
+      "SNN_gest_detect_ap_done": {
+        "ports": [
+          "SNN_gest_detect/ap_done",
+          "ilconcat_0/In3"
+        ]
+      },
+      "SNN_gest_detect_ap_idle": {
+        "ports": [
+          "SNN_gest_detect/ap_idle",
+          "ilconcat_0/In2"
+        ]
+      },
+      "bram_fpga_driver_0_addr_out": {
+        "ports": [
+          "bram_driver/addr_out",
+          "axi_bram_ctrl_0_bram/addrb"
+        ]
+      },
+      "bram_fpga_driver_0_data_out": {
+        "ports": [
+          "bram_driver/data_out",
+          "axi_bram_ctrl_0_bram/dinb"
+        ]
+      },
+      "btn_en_1": {
+        "ports": [
+          "btn_en",
+          "ilvector_logic_2/Op1"
+        ]
+      },
+      "concat_nibbles_0_data_out": {
+        "ports": [
+          "IMU_controller/data_out",
+          "imu_iir_lite_0/data_in"
+        ]
+      },
+      "concat_nibbles_0_ready_out": {
+        "ports": [
+          "IMU_controller/ready_out",
+          "imu_iir_lite_0/ready_in"
+        ]
+      },
+      "fsm_intr_0_intr": {
+        "ports": [
+          "fsm_intr_0/intr",
+          "SNN_gest_detect/start_engine"
+        ]
+      },
+      "ilconcat_0_dout": {
+        "ports": [
+          "ilconcat_0/dout",
+          "ilvector_logic_1/Op1"
+        ]
+      },
+      "ilconstant_0_dout": {
+        "ports": [
+          "bram_driver/we_out",
+          "axi_bram_ctrl_0_bram/web"
+        ]
+      },
+      "ilconstant_1_dout": {
+        "ports": [
+          "bram_driver/dout",
+          "axi_bram_ctrl_0_bram/enb"
+        ]
+      },
+      "ilslice_0_Dout": {
+        "ports": [
+          "SNN_gest_detect/prediction",
+          "UART_TX/data_in"
+        ]
+      },
+      "ilslice_1_Dout": {
+        "ports": [
+          "IMU_controller/reg_addr",
+          "imu_iir_lite_0/reg_addr_in"
+        ]
+      },
+      "ilvector_logic_0_Res": {
+        "ports": [
+          "rst",
+          "SNN_gest_detect/ap_rst_n",
+          "ilvector_logic_0/Op1",
+          "axi_bram_ctrl_0/s_axi_aresetn"
+        ]
+      },
+      "ilvector_logic_1_Res": {
+        "ports": [
+          "SNN_gest_detect/pred_ready",
+          "ilconcat_0/In1",
+          "shift_load_gpio",
+          "UART_TX/shift_load"
+        ]
+      },
+      "ilvector_logic_1_Res1": {
+        "ports": [
+          "ilvector_logic_1/Res",
+          "leds"
+        ]
+      },
+      "ilvector_logic_2_Res": {
+        "ports": [
+          "ilvector_logic_2/Res",
+          "windowing_control/btn_en"
+        ]
+      },
+      "imu_iir_lite_0_data_out": {
+        "ports": [
+          "imu_iir_lite_0/data_out",
+          "windowing_control/data_in"
+        ]
+      },
+      "imu_iir_lite_0_ready_out": {
+        "ports": [
+          "imu_iir_lite_0/ready_out",
+          "windowing_control/ready_in"
+        ]
+      },
+      "imu_iir_lite_0_reg_addr_out": {
+        "ports": [
+          "imu_iir_lite_0/reg_addr_out",
+          "windowing_control/reg_addr_in"
+        ]
+      },
+      "rst_1": {
+        "ports": [
+          "ilvector_logic_0/Res",
+          "IMU_controller/rst",
+          "bram_driver/rst",
+          "windowing_control/rst",
+          "imu_iir_lite_0/rst",
+          "UART_TX/rst",
+          "fsm_intr_0/rst"
+        ]
+      },
+      "spi_ctrl_0_CS": {
+        "ports": [
+          "IMU_controller/CS_0",
+          "CS"
+        ]
+      },
+      "spi_ctrl_0_MOSI": {
+        "ports": [
+          "IMU_controller/MOSI_0",
+          "MOSI"
+        ]
+      },
+      "spi_ctrl_0_SPICLK": {
+        "ports": [
+          "IMU_controller/SPICLK_0",
+          "SPICLK"
+        ]
+      },
+      "tx_mod_0_sout": {
+        "ports": [
+          "UART_TX/sout",
+          "sout",
+          "sout_gpio"
+        ]
+      },
+      "windower_0_addr_out": {
+        "ports": [
+          "windowing_control/addr_out",
+          "bram_driver/addr_in"
+        ]
+      },
+      "windower_0_data_out": {
+        "ports": [
+          "windowing_control/data_out",
+          "bram_driver/data_in"
+        ]
+      },
+      "windower_0_ready_out": {
+        "ports": [
+          "windowing_control/ready_out",
+          "bram_driver/data_ready"
+        ]
+      },
+      "windower_0_window_done": {
+        "ports": [
+          "windowing_control/window_done",
+          "ilconcat_0/In0",
+          "fsm_intr_0/strobe"
+        ]
+      }
+    },
+    "addressing": {
+      "/SNN_gest_detect/snn_mlp_0": {
+        "address_spaces": {
+          "Data_m_axi_gmem": {
+            "segments": {
+              "SEG_axi_bram_ctrl_0_Mem0": {
+                "address_block": "/axi_bram_ctrl_0/S_AXI/Mem0",
+                "offset": "0x00000000C0000000",
+                "range": "4K"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.643672",
+   "Default View_TopLeft":"-34,-9",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:24.0
+#  -string -flagsOSRD
+preplace port port-id_btn_en -pg 1 -lvl 0 -x -10 -y 300 -defaultsOSRD
+preplace port port-id_MOSI -pg 1 -lvl 8 -x 4320 -y 310 -defaultsOSRD
+preplace port port-id_CS -pg 1 -lvl 8 -x 4320 -y 340 -defaultsOSRD
+preplace port port-id_SPICLK -pg 1 -lvl 8 -x 4320 -y 370 -defaultsOSRD
+preplace port port-id_MISO -pg 1 -lvl 0 -x -10 -y 400 -defaultsOSRD
+preplace port port-id_sout -pg 1 -lvl 8 -x 4320 -y 530 -defaultsOSRD
+preplace port port-id_sysclk -pg 1 -lvl 0 -x -10 -y 40 -defaultsOSRD
+preplace port port-id_rst -pg 1 -lvl 0 -x -10 -y 430 -defaultsOSRD
+preplace port port-id_sout_gpio -pg 1 -lvl 8 -x 4320 -y 560 -defaultsOSRD
+preplace portBus leds -pg 1 -lvl 8 -x 4320 -y 680 -defaultsOSRD
+preplace portBus shift_load_gpio -pg 1 -lvl 8 -x 4320 -y 470 -defaultsOSRD
+preplace inst axi_bram_ctrl_0 -pg 1 -lvl 6 -x 2260 -y 300 -defaultsOSRD
+preplace inst axi_bram_ctrl_0_bram -pg 1 -lvl 7 -x 2630 -y 160 -defaultsOSRD
+preplace inst imu_iir_lite_0 -pg 1 -lvl 2 -x 510 -y 140 -defaultsOSRD
+preplace inst IMU_controller -pg 1 -lvl 7 -x 2630 -y 372 -defaultsOSRD
+preplace inst bram_driver -pg 1 -lvl 6 -x 2260 -y 150 -defaultsOSRD
+preplace inst windowing_control -pg 1 -lvl 3 -x 940 -y 140 -defaultsOSRD
+preplace inst ilvector_logic_0 -pg 1 -lvl 1 -x 160 -y 240 -defaultsOSRD
+preplace inst UART_TX -pg 1 -lvl 7 -x 2630 -y 1034 -defaultsOSRD
+preplace inst SNN_gest_detect -pg 1 -lvl 5 -x 1920 -y 540 -defaultsOSRD
+preplace inst ilvector_logic_1 -pg 1 -lvl 7 -x 2630 -y 1160 -defaultsOSRD
+preplace inst ilvector_logic_2 -pg 1 -lvl 2 -x 510 -y 300 -defaultsOSRD
+preplace inst ilconcat_0 -pg 1 -lvl 6 -x 2260 -y 680 -defaultsOSRD
+preplace inst fsm_intr_0 -pg 1 -lvl 4 -x 1660 -y 250 -defaultsOSRD
+preplace inst IMU_controller|spi_ctrl_0 -pg 1 -lvl 2 -x 3643 -y 402 -defaultsOSRD
+preplace inst IMU_controller|clock_div_0 -pg 1 -lvl 1 -x 2740 -y 846 -defaultsOSRD
+preplace inst IMU_controller|ilslice_1 -pg 1 -lvl 3 -x 3960 -y 612 -defaultsOSRD
+preplace inst IMU_controller|concat_nibbles_0 -pg 1 -lvl 3 -x 3960 -y 752 -defaultsOSRD
+preplace inst IMU_controller|ilslice_0 -pg 1 -lvl 2 -x 3643 -y 752 -defaultsOSRD
+preplace inst IMU_controller|Address_handler -pg 1 -lvl 1 -x 2740 -y 524 -defaultsOSRD
+preplace inst windowing_control|fsm_intr_1 -pg 1 -lvl 1 -x 960 -y 150 -defaultsOSRD
+preplace inst windowing_control|windower_0 -pg 1 -lvl 2 -x 1210 -y 260 -defaultsOSRD
+preplace inst IMU_controller|Address_handler|Addr_ctrl_0 -pg 1 -lvl 3 -x 3210 -y 554 -defaultsOSRD
+preplace inst IMU_controller|Address_handler|Addr_Counter_0 -pg 1 -lvl 2 -x 2990 -y 624 -defaultsOSRD
+preplace inst IMU_controller|Address_handler|fsm_intr_0 -pg 1 -lvl 1 -x 2800 -y 644 -defaultsOSRD
+preplace netloc MISO_0_1 1 0 7 NJ 400 NJ 400 NJ 400 NJ 400 NJ 400 2050J 432 NJ
+preplace netloc Net3 1 0 7 NJ 40 320 40 720 30 1550 130 1780 130 2120 40 2450
+preplace netloc SNN_gest_detect_ap_done 1 5 1 2060 570n
+preplace netloc SNN_gest_detect_ap_idle 1 5 1 2050 590n
+preplace netloc bram_fpga_driver_0_addr_out 1 6 1 N 140
+preplace netloc bram_fpga_driver_0_data_out 1 6 1 2440 160n
+preplace netloc btn_en_1 1 0 2 NJ 300 NJ
+preplace netloc concat_nibbles_0_data_out 1 1 7 340 0 NJ 0 NJ 0 NJ 0 NJ 0 NJ 0 4260
+preplace netloc concat_nibbles_0_ready_out 1 1 7 350 1220 NJ 1220 NJ 1220 NJ 1220 NJ 1220 NJ 1220 4250
+preplace netloc fsm_intr_0_intr 1 4 1 1750 250n
+preplace netloc ilconcat_0_dout 1 6 1 2390J 680n
+preplace netloc ilconstant_0_dout 1 6 1 2420 180n
+preplace netloc ilconstant_1_dout 1 6 1 2460 120n
+preplace netloc ilslice_0_Dout 1 5 2 N 530 2400J
+preplace netloc ilslice_1_Dout 1 1 7 350 10 NJ 10 NJ 10 NJ 10 NJ 10 NJ 10 4250
+preplace netloc ilvector_logic_0_Res 1 0 6 20 410 NJ 410 NJ 410 NJ 410 1790 320 NJ
+preplace netloc ilvector_logic_1_Res 1 5 3 2130 510 2470 40 4290J
+preplace netloc ilvector_logic_1_Res1 1 7 1 4300J 680n
+preplace netloc ilvector_logic_2_Res 1 2 1 710J 170n
+preplace netloc imu_iir_lite_0_data_out 1 2 1 690 110n
+preplace netloc imu_iir_lite_0_ready_out 1 2 1 680 150n
+preplace netloc imu_iir_lite_0_reg_addr_out 1 2 1 670 130n
+preplace netloc rst_1 1 1 6 330 30 710 20 1560 120 NJ 120 2130 50 2410
+preplace netloc spi_ctrl_0_CS 1 7 1 4280J 340n
+preplace netloc spi_ctrl_0_MOSI 1 7 1 4270J 310n
+preplace netloc spi_ctrl_0_SPICLK 1 7 1 4300J 370n
+preplace netloc tx_mod_0_sout 1 7 1 4280 530n
+preplace netloc windower_0_addr_out 1 3 3 1500J 140 NJ 140 2130
+preplace netloc windower_0_data_out 1 3 3 1510J 150 NJ 150 2090
+preplace netloc windower_0_ready_out 1 3 3 1520J 160 NJ 160 2080
+preplace netloc windower_0_window_done 1 3 3 1570 170 NJ 170 2070J
+preplace netloc axi_bram_ctrl_0_BRAM_PORTA 1 6 1 2430 100n
+preplace netloc snn_mlp_0_m_axi_gmem 1 5 1 2080 280n
+preplace netloc IMU_controller|Addr_Counter_0_addr 1 1 2 3463 612 N
+preplace netloc IMU_controller|Addr_Counter_0_sleep_out 1 1 1 3493 412n
+preplace netloc IMU_controller|Addr_ctrl_0_dout 1 1 1 3513 432n
+preplace netloc IMU_controller|MISO_0_1 1 0 2 NJ 432 3503
+preplace netloc IMU_controller|Net 1 0 3 2590 412 3483 602 3800J
+preplace netloc IMU_controller|Net1 1 0 2 2600 352 N
+preplace netloc IMU_controller|Net3 1 0 3 NJ 776 3513J 692 3790
+preplace netloc IMU_controller|clock_div_0_out_clk_div 1 1 1 3473 372n
+preplace netloc IMU_controller|concat_nibbles_0_data_out 1 3 1 N 762
+preplace netloc IMU_controller|concat_nibbles_0_ready_out 1 3 1 N 742
+preplace netloc IMU_controller|ilslice_0_Dout 1 2 1 NJ 752
+preplace netloc IMU_controller|ilslice_1_Dout 1 3 1 NJ 612
+preplace netloc IMU_controller|spi_ctrl_0_CS 1 2 2 N 422 NJ
+preplace netloc IMU_controller|spi_ctrl_0_MOSI 1 2 2 N 402 NJ
+preplace netloc IMU_controller|spi_ctrl_0_SPICLK 1 2 2 N 442 NJ
+preplace netloc IMU_controller|spi_ctrl_0_data_out 1 2 1 3810 362n
+preplace netloc IMU_controller|spi_ctrl_0_data_ready 1 0 3 2610 766 3440J 812 3780
+preplace netloc windowing_control|Net2 1 0 2 870 230 N
+preplace netloc windowing_control|Net3 1 0 2 870 70 1060
+preplace netloc windowing_control|btn_en_0_1 1 0 1 N 170
+preplace netloc windowing_control|fsm_intr_1_intr 1 1 1 1050 150n
+preplace netloc windowing_control|imu_iir_lite_0_data_out 1 0 2 NJ 290 N
+preplace netloc windowing_control|imu_iir_lite_0_ready_out 1 0 2 NJ 270 N
+preplace netloc windowing_control|imu_iir_lite_0_reg_addr_out 1 0 2 NJ 310 N
+preplace netloc windowing_control|windower_0_addr_out 1 2 1 N 270
+preplace netloc windowing_control|windower_0_data_out 1 2 1 N 250
+preplace netloc windowing_control|windower_0_ready_out 1 2 1 N 230
+preplace netloc windowing_control|windower_0_window_done 1 2 1 N 290
+preplace netloc IMU_controller|Address_handler|Addr_Counter_0_addr 1 2 2 3100 484 NJ
+preplace netloc IMU_controller|Address_handler|Addr_Counter_0_sleep_out 1 2 2 3090 624 NJ
+preplace netloc IMU_controller|Address_handler|Addr_ctrl_0_dout 1 3 1 N 554
+preplace netloc IMU_controller|Address_handler|Net 1 0 2 2710 724 2890
+preplace netloc IMU_controller|Address_handler|Net1 1 0 3 2710 564 2890 544 N
+preplace netloc IMU_controller|Address_handler|fsm_intr_0_intr 1 1 1 N 644
+preplace netloc IMU_controller|Address_handler|spi_ctrl_0_data_ready 1 0 1 N 664
+levelinfo -pg 1 -10 160 510 940 1660 1920 2260 2630 4320
+levelinfo -hier IMU_controller * 2740 3643 3960 *
+levelinfo -hier windowing_control * 960 1210 *
+levelinfo -hier IMU_controller|Address_handler * 2800 2990 3210 *
+pagesize -pg 1 -db -bbox -sgen -110 -20 4500 1230
+pagesize -hier IMU_controller -db -bbox -sgen 2550 292 4140 922
+pagesize -hier windowing_control -db -bbox -sgen 840 60 1390 370
+pagesize -hier IMU_controller|Address_handler -db -bbox -sgen 2680 464 3350 734
+"
+}
+{
+   "da_bram_cntlr_cnt":"1"
+}

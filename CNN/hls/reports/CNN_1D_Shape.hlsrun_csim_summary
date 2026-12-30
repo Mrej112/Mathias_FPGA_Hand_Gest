@@ -1,0 +1,163 @@
+<ENTRY>
+{
+ "thisFile": "C:/Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\CNN_1D_Shape\\CNN_1D_Shape.hlsrun_csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "12/14/26 10:22:14",
+ "timestampMillis": "1797240134441",
+ "buildStep": {
+  "cmdId": "73b5c2f5-a660-4a63-85a3-4a4fdda48bc0",
+  "name": "vitis-run",
+  "logFile": "C:/Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\CNN_1D_Shape\\logs\\CNN_1D_Shape.steps.log",
+  "commandLine": "C:/Xilinx/2025.1/Vitis/bin/unwrapped/win64.o/vitis-run.exe  --mode hls --csim --config C:\\Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\hls_config.cfg --work_dir CNN_1D_Shape ",
+  "args": [
+   "--mode",
+   "hls",
+   "--csim",
+   "--config",
+   "C:\\Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\hls_config.cfg",
+   "--work_dir",
+   "CNN_1D_Shape"
+  ],
+  "iniFiles": [],
+  "cwd": "C:\\Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/14/26 10:22:14",
+ "timestampMillis": "1797240134442",
+ "status": {
+  "cmdId": "73b5c2f5-a660-4a63-85a3-4a4fdda48bc0",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "12/14/26 10:22:22",
+ "timestampMillis": "1797240142885",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "gesture_detect",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "C:/Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\main_gestures.cpp",
+     "C:/Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\main_gestures.hpp",
+     "C:/Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\global_defs.hpp",
+     "C:/Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\conv_layers.cpp",
+     "C:/Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\data_types.hpp",
+     "C:/Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\conv_layers.hpp",
+     "C:/Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\fc_layers.cpp",
+     "C:/Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\fc_layers.hpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2025.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "12/14/26 10:22:22",
+ "timestampMillis": "1797240142889",
+ "buildStep": {
+  "cmdId": "61174625-c181-4a4e-87c0-3524ee2a870a",
+  "name": "",
+  "logFile": "C:/Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape\\CNN_1D_Shape\\hls\\hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "C:\\Xilinx_projects\\hls_embedded_2\\CNN_1D_Shape"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/14/26 10:22:22",
+ "timestampMillis": "1797240142890",
+ "status": {
+  "cmdId": "61174625-c181-4a4e-87c0-3524ee2a870a",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/14/26 10:23:00",
+ "timestampMillis": "1797240180285",
+ "status": {
+  "cmdId": "61174625-c181-4a4e-87c0-3524ee2a870a",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/14/26 10:23:00",
+ "timestampMillis": "1797240180513",
+ "status": {
+  "cmdId": "73b5c2f5-a660-4a63-85a3-4a4fdda48bc0",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "12/14/26 10:23:00",
+ "timestampMillis": "1797240180514",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "12/14/26 10:23:00",
+ "timestampMillis": "1797240180514",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

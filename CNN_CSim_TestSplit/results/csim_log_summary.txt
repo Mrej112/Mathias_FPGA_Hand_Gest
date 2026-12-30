@@ -1,0 +1,71 @@
+****** vitis-run v2026.1 (64-bit)
+  **** SW Build 6511674 on 2026-06-16-13:14:00
+  **** Start of session at: Tue Dec 29 15:21:51 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir C:/Users/Admin/Desktop/Short/viv26/cnn_csim/cnn_csim_work 
+INFO: [HLS 200-2176] Writing Vitis IDE component file C:/Users/Admin/Desktop/Short/viv26/cnn_csim/cnn_csim_work/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component 'C:/Users/Admin/Desktop/Short/viv26/cnn_csim/cnn_csim_work'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=main_gestures.cpp' from hls_config.cfg(6)
+INFO: [HLS 200-10] Adding design file 'C:/Users/Admin/Desktop/Short/viv26/cnn_csim/main_gestures.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=main_gestures.hpp' from hls_config.cfg(7)
+INFO: [HLS 200-10] Adding design file 'C:/Users/Admin/Desktop/Short/viv26/cnn_csim/main_gestures.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=global_defs.hpp' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding design file 'C:/Users/Admin/Desktop/Short/viv26/cnn_csim/global_defs.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=conv_layers.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file 'C:/Users/Admin/Desktop/Short/viv26/cnn_csim/conv_layers.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=data_types.hpp' from hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file 'C:/Users/Admin/Desktop/Short/viv26/cnn_csim/data_types.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=conv_layers.hpp' from hls_config.cfg(11)
+INFO: [HLS 200-10] Adding design file 'C:/Users/Admin/Desktop/Short/viv26/cnn_csim/conv_layers.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=fc_layers.cpp' from hls_config.cfg(12)
+INFO: [HLS 200-10] Adding design file 'C:/Users/Admin/Desktop/Short/viv26/cnn_csim/fc_layers.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=fc_layers.hpp' from hls_config.cfg(13)
+INFO: [HLS 200-10] Adding design file 'C:/Users/Admin/Desktop/Short/viv26/cnn_csim/fc_layers.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=csim_testsplit_tb.cpp' from hls_config.cfg(14)
+INFO: [HLS 200-10] Adding test bench file 'C:/Users/Admin/Desktop/Short/viv26/cnn_csim/csim_testsplit_tb.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=gesture_detect' from hls_config.cfg(16)
+INFO: [HLS 200-1465] Applying config ini 'flow_target=vivado' from hls_config.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+WARNING: [HLS 200-2149] The 'flow_target' option is deprecated and will be removed in a future release. For 'vivado' value you may simply remove the option for equivalent behavior.
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1465] Applying config ini 'clock=8ns' from hls_config.cfg(5)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 8ns.
+INFO: [HLS 200-1465] Applying config ini 'csim.clean=1' from hls_config.cfg(15)
+INFO: [HLS 200-2176] Writing Vitis IDE component file C:/Users/Admin/Desktop/Short/viv26/cnn_csim/cnn_csim_work/vitis-comp.json
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../csim_testsplit_tb.cpp in debug mode
+   Compiling ../../../../fc_layers.cpp in debug mode
+   Compiling ../../../../conv_layers.cpp in debug mode
+   Compiling ../../../../main_gestures.cpp in debug mode
+   Generating csim.exe
+Read 1833 test windows from C:/Users/Admin/Desktop/Short/viv26/cnn_csim/test_split.bin
+  200 / 1833 done
+  400 / 1833 done
+  600 / 1833 done
+  800 / 1833 done
+  1000 / 1833 done
+  1200 / 1833 done
+  1400 / 1833 done
+  1600 / 1833 done
+  1800 / 1833 done
+CSIM TEST SPLIT ACCURACY: 1328 / 1833 = 72.45 %
+Confusion matrix (rows = true, columns = predicted, last = none):
+             circle     idle     line   square triangle     none
+    circle      236        2       48       29       50        0
+      idle        3      349       13        1        1        0
+      line       20       21      305        2       19        0
+    square       17        0        5      288       57        0
+  triangle       80        0       33      104      150        0
+Predictions written to C:/Users/Admin/Desktop/Short/viv26/cnn_csim/csim_predictions.csv
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 3720
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-112] Total CPU user time: 2 seconds. Total CPU system time: 1 seconds. Total elapsed time: 687.498 seconds; peak allocated memory: 168.680 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 11m 32s

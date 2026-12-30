@@ -1,0 +1,75 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.39367",
+   "Default View_TopLeft":"-290,-8",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 8 -x 2410 -y 60 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 8 -x 2410 -y 90 -defaultsOSRD
+preplace port port-id_MOSI -pg 1 -lvl 8 -x 2410 -y 740 -defaultsOSRD
+preplace port port-id_CS -pg 1 -lvl 8 -x 2410 -y 770 -defaultsOSRD
+preplace port port-id_SPICLK -pg 1 -lvl 8 -x 2410 -y 800 -defaultsOSRD
+preplace port port-id_MISO -pg 1 -lvl 0 -x 0 -y 820 -defaultsOSRD
+preplace port port-id_btn_en_0 -pg 1 -lvl 0 -x 0 -y 590 -defaultsOSRD
+preplace port port-id_led_0 -pg 1 -lvl 8 -x 2410 -y 580 -defaultsOSRD
+preplace portBus sw -pg 1 -lvl 0 -x 0 -y 700 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 1 -x 220 -y 110 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 1 -x 220 -y 490 -defaultsOSRD
+preplace inst imu_filter_stream_0 -pg 1 -lvl 4 -x 1200 -y 710 -defaultsOSRD
+preplace inst IMU_controller -pg 1 -lvl 7 -x 2250 -y 800 -defaultsOSRD
+preplace inst windowing_control -pg 1 -lvl 5 -x 1640 -y 568 -defaultsOSRD
+preplace inst axi_bram_ctrl_0 -pg 1 -lvl 6 -x 1960 -y 230 -defaultsOSRD
+preplace inst axi_bram_ctrl_0_bram -pg 1 -lvl 7 -x 2250 -y 310 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 2 -x 570 -y 190 -defaultsOSRD
+preplace inst bram_driver -pg 1 -lvl 6 -x 1960 -y 570 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 3 -x 860 -y 440 -defaultsOSRD
+preplace inst RM1_CNN_0 -pg 1 -lvl 4 -x 1200 -y 250 -defaultsOSRD
+preplace inst dfx_axi_shutdown_man_1 -pg 1 -lvl 5 -x 1640 -y 280 -defaultsOSRD
+preplace inst dfx_axi_shutdown_man_0 -pg 1 -lvl 3 -x 860 -y 220 -defaultsOSRD
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 2 30 0 410
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 7 20 -10 430 100 710 360 1020 330 1470 420 1830 310 2100
+preplace netloc Net1 1 1 6 NJ 490 700J 600 1000 600 1460 670 1820 800 NJ
+preplace netloc spi_ctrl_0_MOSI 1 7 1 2390J 740n
+preplace netloc spi_ctrl_0_CS 1 7 1 NJ 770
+preplace netloc spi_ctrl_0_SPICLK 1 7 1 2390J 790n
+preplace netloc MISO_0_1 1 0 7 NJ 820 NJ 820 NJ 820 NJ 820 NJ 820 NJ 820 NJ
+preplace netloc mode_0_1 1 0 4 NJ 700 NJ 700 NJ 700 NJ
+preplace netloc concat_nibbles_0_data_out 1 3 5 1020 900 NJ 900 NJ 900 NJ 900 2370
+preplace netloc concat_nibbles_0_ready_out 1 3 5 1010 910 NJ 910 NJ 910 NJ 910 2380
+preplace netloc strobe_0_1 1 0 5 NJ 590 NJ 590 NJ 590 NJ 590 1390J
+preplace netloc imu_filter_stream_0_data_out 1 4 1 1380 558n
+preplace netloc imu_filter_stream_0_reg_addr_out 1 4 1 1490 578n
+preplace netloc imu_filter_stream_0_ready_out 1 4 1 1480 538n
+preplace netloc windower_0_ready_out 1 5 1 1810 538n
+preplace netloc windower_0_data_out 1 5 1 1800 558n
+preplace netloc windower_0_addr_out 1 5 1 1830 570n
+preplace netloc ilslice_1_Dout 1 3 5 1000 920 NJ 920 NJ 920 NJ 920 2390
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 1 5 440 280 720 350 1000 340 1490 410 1790J
+preplace netloc bram_fpga_driver_0_addr_out 1 6 1 2090 270n
+preplace netloc bram_fpga_driver_0_data_out 1 6 1 2120 310n
+preplace netloc ilconstant_0_dout 1 6 1 2110 350n
+preplace netloc ilconstant_1_dout 1 6 1 2130 390n
+preplace netloc windowing_control_window_done 1 3 5 NJ 450 NJ 450 1790 660 2130 580 N
+preplace netloc dfx_axi_shutdown_man_0_shutdown_requested 1 3 2 NJ 170 1480
+preplace netloc processing_system7_0_DDR 1 1 7 NJ 60 NJ 60 NJ 60 NJ 60 NJ 60 NJ 60 NJ
+preplace netloc processing_system7_0_FIXED_IO 1 1 7 440J 90 NJ 90 NJ 90 NJ 90 NJ 90 NJ 90 NJ
+preplace netloc axi_bram_ctrl_0_BRAM_PORTA 1 6 1 N 230
+preplace netloc processing_system7_0_M_AXI_GP0 1 1 1 420 120n
+preplace netloc axi_smc_M00_AXI 1 2 1 700 170n
+preplace netloc RM1_CNN_0_m_axi_gesture_mem_0 1 4 1 N 250
+preplace netloc dfx_axi_shutdown_man_1_M_AXI 1 5 1 N 210
+preplace netloc dfx_axi_shutdown_man_0_M_AXI 1 3 1 1020 150n
+preplace netloc axi_smc_M01_AXI 1 2 1 N 190
+preplace netloc axi_smc_M02_AXI 1 2 1 N 210
+levelinfo -pg 1 0 220 570 860 1200 1640 1960 2250 2410
+pagesize -pg 1 -db -bbox -sgen -110 -20 2940 930
+"
+}
+{
+   "da_axi4_cnt":"10",
+   "da_board_cnt":"1",
+   "da_bram_cntlr_cnt":"1",
+   "da_clkrst_cnt":"2",
+   "da_ps7_cnt":"1"
+}

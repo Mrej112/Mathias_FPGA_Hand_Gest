@@ -1,0 +1,15 @@
+Filter cost on the home-made XC7S6 (xc7s6ftgb196-2), 12 MHz, out-of-context, post-route
+Both filters: same ports and I/O handling, one shared multiplier for all 6 axes.
+
+                                  FIR        IIR
+Slice LUTs                        280        468
+  of which LUT as memory          127        162
+Slice registers (FF)              139        308
+Block RAM tiles                     0          0
+DSPs                                1          2
+WNS (ns)                       73.630     71.215
+Total on-chip power (W)         0.017      0.018
+Dynamic power (W)               0.001      0.002
+Clocks per value                   35         15
+Multiplications per value          32         10
+Stored values per axis     32 x 16 bit 8 x 32 bit

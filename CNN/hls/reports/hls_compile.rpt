@@ -1,0 +1,484 @@
+
+
+================================================================
+== Synthesis Summary Report of 'gesture_detect'
+================================================================
++ General Information: 
+    * Date:           Mon Dec 14 10:27:33 2026
+    * Version:        2025.1 (Build 6135595 on May 21 2025)
+    * Project:        CNN_1D_Shape
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg400-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +--------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+----------+-------------+------------+-----+
+    |                   Modules                  | Issue|      |       Latency       | Iteration|         | Trip |          |         |          |             |            |     |
+    |                   & Loops                  | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|  BRAM   |    DSP   |      FF     |     LUT    | URAM|
+    +--------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+----------+-------------+------------+-----+
+    |+ gesture_detect                            |     -|  0.00|   221976|  1.776e+06|         -|   221977|     -|        no|  18 (6%)|  31 (14%)|  10772 (10%)|  9753 (18%)|    -|
+    | + gesture_detect_Pipeline_VITIS_LOOP_26_1  |     -|  0.00|     1864|  1.491e+04|         -|     1860|     -|    rewind|        -|   1 (~0%)|     86 (~0%)|   167 (~0%)|    -|
+    |  o VITIS_LOOP_26_1                         |     -|  5.84|     1862|  1.490e+04|         4|        1|  1860|       yes|        -|         -|            -|           -|    -|
+    | + cnn_1d*                                  |     -|  0.02|   220101|  1.761e+06|         -|   220102|     -|  dataflow|  12 (4%)|  30 (13%)|    9893 (9%)|  8652 (16%)|    -|
+    |  + hwconv_layer1                           |     -|  0.09|   220101|  1.761e+06|         -|   220101|     -|        no|        -|    3 (1%)|    1108 (1%)|   1255 (2%)|    -|
+    |   o lp_cnv1_dim                            |     -|  5.84|   220100|  1.761e+06|       710|        -|   310|        no|        -|         -|            -|           -|    -|
+    |    o lp_cnv1_kf                            |     -|  5.84|      708|  5.664e+03|        59|        -|    12|        no|        -|         -|            -|           -|    -|
+    |     o lp_cnv1_ch_lp_cnv1_kd                |     -|  5.84|       56|    448.000|        16|        1|    42|       yes|        -|         -|            -|           -|    -|
+    |  + hwconv_layer2                           |     -|  0.02|    53665|  4.293e+05|         -|    53665|     -|        no|        -|   2 (~0%)|    1128 (1%)|   1331 (2%)|    -|
+    |   o lp_cnv2_dim                            |     -|  5.84|    53664|  4.293e+05|       172|        -|   312|        no|        -|         -|            -|           -|    -|
+    |    o lp_cnv2_ch_st                         |     -|  5.84|       36|    288.000|         3|        -|    12|        no|        -|         -|            -|           -|    -|
+    |    o lp_cnv2_kf_lp_cnv2_kd                 |     -|  5.84|      132|  1.056e+03|        15|        2|    60|       yes|        -|         -|            -|           -|    -|
+    |  + hwconv_layer3                           |     -|  0.09|    42161|  3.373e+05|         -|    42161|     -|        no|  1 (~0%)|   2 (~0%)|    1180 (1%)|   1201 (2%)|    -|
+    |   o lp_cnv3_dim                            |     -|  5.84|    42160|  3.373e+05|       272|        -|   155|        no|        -|         -|            -|           -|    -|
+    |    + hwconv_layer3_Pipeline_lp_cnv3_ch_st  |     -|  0.60|       14|    112.000|         -|       13|     -|    rewind|        -|         -|     11 (~0%)|    75 (~0%)|    -|
+    |     o lp_cnv3_ch_st                        |     -|  5.84|       12|     96.000|         2|        1|    12|       yes|        -|         -|            -|           -|    -|
+    |    o lp_cnv3_kf_lp_cnv3_ch                 |     -|  5.84|      253|  2.024e+03|        15|        1|   240|       yes|        -|         -|            -|           -|    -|
+    |  + hwconv_layer4                           |     -|  0.09|     9892|  7.914e+04|         -|     9892|     -|        no|        -|   10 (4%)|    2764 (2%)|   1929 (3%)|    -|
+    |   o lp_cnv4_dim                            |     -|  5.84|     9891|  7.913e+04|        63|        -|   157|        no|        -|         -|            -|           -|    -|
+    |    + hwconv_layer4_Pipeline_lp_cnv4_ch_st  |     -|  0.88|       23|    184.000|         -|       21|     -|    rewind|        -|         -|    382 (~0%)|   156 (~0%)|    -|
+    |     o lp_cnv4_ch_st                        |     -|  5.84|       21|    168.000|         3|        1|    20|       yes|        -|         -|            -|           -|    -|
+    |    + hwconv_layer4_Pipeline_lp_cnv4_kf     |     -|  0.09|       36|    288.000|         -|       21|     -|    rewind|        -|   10 (4%)|    2014 (1%)|   1314 (2%)|    -|
+    |     o lp_cnv4_kf                           |     -|  5.84|       34|    272.000|        16|        1|    20|       yes|        -|         -|            -|           -|    -|
+    |  + hwconv_layer5                           |     -|  0.09|    42561|  3.405e+05|         -|    42561|     -|        no|  1 (~0%)|   2 (~0%)|    1184 (1%)|   1206 (2%)|    -|
+    |   o lp_cnv5_dim                            |     -|  5.84|    42560|  3.405e+05|       560|        -|    76|        no|        -|         -|            -|           -|    -|
+    |    + hwconv_layer5_Pipeline_lp_cnv5_ch_st  |     -|  0.60|       22|    176.000|         -|       21|     -|    rewind|        -|         -|     13 (~0%)|    75 (~0%)|    -|
+    |     o lp_cnv5_ch_st                        |     -|  5.84|       20|    160.000|         2|        1|    20|       yes|        -|         -|            -|           -|    -|
+    |    o lp_cnv5_kf_lp_cnv5_ch                 |     -|  5.84|      533|  4.264e+03|        15|        1|   520|       yes|        -|         -|            -|           -|    -|
+    |  + hwfc_layer1                             |     -|  0.09|     1992|  1.594e+04|         -|     1992|     -|        no|  10 (3%)|   11 (5%)|    1790 (1%)|   1104 (2%)|    -|
+    |   + hwfc_layer1_Pipeline_lp_fc1_1          |     -|  0.09|     1986|  1.589e+04|         -|     1977|     -|    rewind|  10 (3%)|   11 (5%)|    1780 (1%)|   1002 (1%)|    -|
+    |    o lp_fc1_1                              |     -|  5.84|     1984|  1.587e+04|        10|        1|  1976|       yes|        -|         -|            -|           -|    -|
+    |  + hwfc_act_layer1                         |     -|  1.00|        8|     64.000|         -|        6|     -|    rewind|        -|         -|    145 (~0%)|   216 (~0%)|    -|
+    |   o lp_actf_3                              |     -|  5.84|        6|     48.000|         3|        1|     5|       yes|        -|         -|            -|           -|    -|
+    +--------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+----------+-------------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface         | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|                   |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gesture_mem | READ_ONLY  | 32 -> 32   | 64            | 0       | off    | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=2            |
++-------------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++----------------+------------+---------------+--------+----------+
+| Interface      | Data Width | Address Width | Offset | Register |
++----------------+------------+---------------+--------+----------+
+| s_axi_CNN_CTRL | 32         | 5             | 16     | 0        |
++----------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++----------------+---------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface      | Register      | Offset | Width | Access | Description                      | Bit Fields                                                           |
++----------------+---------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_CNN_CTRL | CTRL          | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_CNN_CTRL | GIER          | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_CNN_CTRL | IP_IER        | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_CNN_CTRL | IP_ISR        | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_CNN_CTRL | pred_out      | 0x10   | 32    | R      | Data signal of pred_out          |                                                                      |
+| s_axi_CNN_CTRL | pred_out_ctrl | 0x14   | 32    | R      | Control signal of pred_out       | 0=pred_out_ap_vld                                                    |
++----------------+---------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------------+-----------+---------------------+
+| Argument       | Direction | Datatype            |
++----------------+-----------+---------------------+
+| input_imu_data | in        | ap_uint<32> const * |
+| pred_out       | out       | pointer             |
++----------------+-----------+---------------------+
+
+* SW-to-HW Mapping
++----------------+-------------------+-----------+-----------------------------------------+
+| Argument       | HW Interface      | HW Type   | HW Info                                 |
++----------------+-------------------+-----------+-----------------------------------------+
+| input_imu_data | m_axi_gesture_mem | interface | channel=0                               |
+| pred_out       | s_axi_CNN_CTRL    | register  | name=pred_out offset=0x10 range=32      |
+| pred_out       | s_axi_CNN_CTRL    | register  | name=pred_out_ctrl offset=0x14 range=32 |
++----------------+-------------------+-----------+-----------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++-------------------+-----------+--------+-------+-----------------+-------------------------+
+| HW Interface      | Direction | Length | Width | Loop            | Loop Location           |
++-------------------+-----------+--------+-------+-----------------+-------------------------+
+| m_axi_gesture_mem | read      | 1860   | 32    | VITIS_LOOP_26_1 | main_gestures.cpp:26:22 |
++-------------------+-----------+--------+-------+-----------------+-------------------------+
+
+* All M_AXI Variable Accesses
++-------------------+----------------+-------------------------+-----------+--------------+--------+-----------------+-------------------------+------------+-------------------------------------------------------------------------------------------------------+
+| HW Interface      | Variable       | Access Location         | Direction | Burst Status | Length | Loop            | Loop Location           | Resolution | Problem                                                                                               |
++-------------------+----------------+-------------------------+-----------+--------------+--------+-----------------+-------------------------+------------+-------------------------------------------------------------------------------------------------------+
+| m_axi_gesture_mem | input_imu_data | main_gestures.cpp:29:16 | read      | Widen Fail   |        | VITIS_LOOP_26_1 | main_gestures.cpp:26:22 | 214-353    | Could not widen since type i32 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gesture_mem | input_imu_data | main_gestures.cpp:29:16 | read      | Inferred     | 1860   | VITIS_LOOP_26_1 | main_gestures.cpp:26:22 |            |                                                                                                       |
++-------------------+----------------+-------------------------+-----------+--------------+--------+-----------------+-------------------------+------------+-------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.xilinx.com/access/sources/dita/topic?Doc_Version=2025.1%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++--------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+| Name                                       | DSP | Pragma | Variable       | Op        | Impl                     | Latency |
++--------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+| + gesture_detect                           | 31  |        |                |           |                          |         |
+|  + gesture_detect_Pipeline_VITIS_LOOP_26_1 | 1   |        |                |           |                          |         |
+|    add_ln28_fu_112_p2                      |     |        | add_ln28       | add       | fabric                   | 0       |
+|    icmp_ln28_fu_118_p2                     |     |        | icmp_ln28      | seteq     | auto                     | 0       |
+|    select_ln28_fu_124_p3                   |     |        | select_ln28    | select    | auto_sel                 | 0       |
+|    mac_muladd_11s_9ns_9ns_11_4_1_U1        | 1   |        | mul_ln30       | mul       | dsp_slice                | 3       |
+|    add_ln30_1_fu_157_p2                    |     |        | add_ln30_1     | add       | fabric                   | 0       |
+|    mac_muladd_11s_9ns_9ns_11_4_1_U1        | 1   |        | add_ln30       | add       | dsp_slice                | 3       |
+|    i_fu_132_p2                             |     |        | i              | add       | fabric                   | 0       |
+|    icmp_ln26_fu_138_p2                     |     |        | icmp_ln26      | seteq     | auto                     | 0       |
+|  + cnn_1d                                  | 30  |        |                |           |                          |         |
+|   + hwconv_layer1                          | 3   |        |                |           |                          |         |
+|     icmp_ln16_fu_242_p2                    |     |        | icmp_ln16      | seteq     | auto                     | 0       |
+|     add_ln16_fu_248_p2                     |     |        | add_ln16       | add       | fabric                   | 0       |
+|     icmp_ln21_fu_258_p2                    |     |        | icmp_ln21      | seteq     | auto                     | 0       |
+|     add_ln21_fu_264_p2                     |     |        | add_ln21       | add       | fabric                   | 0       |
+|     icmp_ln27_fu_274_p2                    |     |        | icmp_ln27      | seteq     | auto                     | 0       |
+|     add_ln27_1_fu_280_p2                   |     |        | add_ln27_1     | add       | fabric                   | 0       |
+|     add_ln27_fu_286_p2                     |     |        | add_ln27       | add       | fabric                   | 0       |
+|     icmp_ln31_fu_292_p2                    |     |        | icmp_ln31      | seteq     | auto                     | 0       |
+|     kd_mid2_fu_298_p3                      |     |        | kd_mid2        | select    | auto_sel                 | 0       |
+|     select_ln27_fu_306_p3                  |     |        | select_ln27    | select    | auto_sel                 | 0       |
+|     mac_muladd_9ns_3ns_10s_11_4_1_U8       | 1   |        | mul_ln31       | mul       | dsp_slice                | 3       |
+|     add_ln34_fu_398_p2                     |     |        | add_ln34       | add       | fabric                   | 0       |
+|     add_ln34_1_fu_407_p2                   |     |        | add_ln34_1     | add       | fabric                   | 0       |
+|     mac_muladd_9ns_3ns_10s_11_4_1_U8       | 1   |        | add_ln36_3     | add       | dsp_slice                | 3       |
+|     icmp_ln35_fu_416_p2                    |     |        | icmp_ln35      | setgt     | auto                     | 0       |
+|     mul_32s_16s_48_3_1_U6                  | 2   |        | mul_ln36       | mul       | auto                     | 2       |
+|     add_ln36_fu_446_p2                     |     |        | add_ln36       | add       | fabric                   | 0       |
+|     sum_2_fu_461_p3                        |     |        | sum_2          | select    | auto_sel                 | 0       |
+|     add_ln31_fu_318_p2                     |     |        | add_ln31       | add       | fabric                   | 0       |
+|     icmp_ln31_1_fu_363_p2                  |     |        | icmp_ln31_1    | seteq     | auto                     | 0       |
+|     icmp_ln27_1_fu_368_p2                  |     |        | icmp_ln27_1    | seteq     | auto                     | 0       |
+|     icmp_ln40_fu_586_p2                    |     |        | icmp_ln40      | seteq     | auto                     | 0       |
+|     sub_ln40_fu_476_p2                     |     |        | sub_ln40       | sub       | fabric                   | 0       |
+|     tmp_s_fu_486_p1                        |     |        | select_ln40    | select    | auto_sel                 | 0       |
+|     ctlz_32_32_1_1_U7                      |     |        | tmp_s          | ctlz      | auto                     | 0       |
+|     add_ln40_fu_502_p2                     |     |        | add_ln40       | add       | fabric                   | 0       |
+|     shl_ln40_fu_514_p2                     |     |        | shl_ln40       | shl       | auto_pipe                | 0       |
+|     select_ln40_1_fu_540_p3                |     |        | select_ln40_1  | select    | auto_sel                 | 0       |
+|     sub_ln40_1_fu_548_p2                   |     |        | sub_ln40_1     | sub       | fabric                   | 0       |
+|     add_ln40_1_fu_557_p2                   |     |        | add_ln40_1     | add       | fabric                   | 0       |
+|     dcmp_64ns_64ns_1_2_no_dsp_1_U5         |     |        | tmp_9          | dcmp      | auto                     | 1       |
+|     empty_fu_591_p2                        |     |        | empty          | or        | auto                     | 0       |
+|     temp_over_0_i_din                      |     |        | total          | select    | auto_sel                 | 0       |
+|   + hwconv_layer2                          | 2   |        |                |           |                          |         |
+|     icmp_ln63_fu_387_p2                    |     |        | icmp_ln63      | seteq     | auto                     | 0       |
+|     i_12_fu_393_p2                         |     |        | i_12           | add       | fabric                   | 0       |
+|     cmp15_fu_399_p2                        |     |        | cmp15          | setlt     | auto                     | 0       |
+|     icmp_ln67_fu_405_p2                    |     |        | icmp_ln67      | seteq     | auto                     | 0       |
+|     add_ln67_fu_411_p2                     |     |        | add_ln67       | add       | fabric                   | 0       |
+|     add_ln85_fu_428_p2                     |     |        | add_ln85       | add       | fabric                   | 0       |
+|     icmp_ln86_fu_434_p2                    |     |        | icmp_ln86      | setgt     | auto                     | 0       |
+|     icmp_ln88_fu_444_p2                    |     |        | icmp_ln88      | seteq     | auto                     | 0       |
+|     add_ln88_1_fu_487_p2                   |     |        | add_ln88_1     | add       | fabric                   | 0       |
+|     add_ln88_fu_450_p2                     |     |        | add_ln88       | add       | fabric                   | 0       |
+|     icmp_ln92_fu_456_p2                    |     |        | icmp_ln92      | seteq     | auto                     | 0       |
+|     select_ln90_fu_462_p3                  |     |        | select_ln90    | select    | auto_sel                 | 0       |
+|     select_ln90_1_fu_583_p3                |     |        | select_ln90_1  | select    | auto_sel                 | 0       |
+|     select_ln88_fu_470_p3                  |     |        | select_ln88    | select    | auto_sel                 | 0       |
+|     add_ln96_fu_526_p2                     |     |        | add_ln96       | add       | fabric                   | 0       |
+|     icmp_ln96_fu_531_p2                    |     |        | icmp_ln96      | setgt     | auto                     | 0       |
+|     sparsemux_11_3_32_1_1_U18              |     |        | tmp_6          | sparsemux | compactencoding_dontcare | 0       |
+|     mul_32s_16s_48_5_1_U17                 | 2   | yes    | mul_ln98       | mul       | dsp                      | 2       |
+|     sum_fu_600_p2                          |     |        | sum            | add       | fabric                   | 0       |
+|     sum_1_fu_604_p3                        |     |        | sum_1          | select    | auto_sel                 | 0       |
+|     add_ln92_fu_564_p2                     |     |        | add_ln92       | add       | fabric                   | 0       |
+|     icmp_ln92_1_fu_569_p2                  |     |        | icmp_ln92_1    | seteq     | auto                     | 0       |
+|     icmp_ln104_fu_729_p2                   |     |        | icmp_ln104     | seteq     | auto                     | 0       |
+|     sub_ln104_fu_618_p2                    |     |        | sub_ln104      | sub       | fabric                   | 0       |
+|     tmp_s_fu_629_p1                        |     |        | select_ln104   | select    | auto_sel                 | 0       |
+|     ctlz_32_32_1_1_U19                     |     |        | tmp_s          | ctlz      | auto                     | 0       |
+|     add_ln104_fu_645_p2                    |     |        | add_ln104      | add       | fabric                   | 0       |
+|     shl_ln104_fu_657_p2                    |     |        | shl_ln104      | shl       | auto_pipe                | 0       |
+|     select_ln104_1_fu_683_p3               |     |        | select_ln104_1 | select    | auto_sel                 | 0       |
+|     sub_ln104_1_fu_691_p2                  |     |        | sub_ln104_1    | sub       | fabric                   | 0       |
+|     add_ln104_1_fu_700_p2                  |     |        | add_ln104_1    | add       | fabric                   | 0       |
+|     dcmp_64ns_64ns_1_2_no_dsp_1_U16        |     |        | tmp_8          | dcmp      | auto                     | 1       |
+|     empty_fu_734_p2                        |     |        | empty          | or        | auto                     | 0       |
+|     temp_over_1_i_din                      |     |        | total          | select    | auto_sel                 | 0       |
+|   + hwconv_layer3                          | 2   |        |                |           |                          |         |
+|     icmp_ln124_fu_231_p2                   |     |        | icmp_ln124     | seteq     | auto                     | 0       |
+|     i_10_fu_237_p2                         |     |        | i_10           | add       | fabric                   | 0       |
+|     icmp_ln148_fu_255_p2                   |     |        | icmp_ln148     | seteq     | auto                     | 0       |
+|     add_ln148_1_fu_261_p2                  |     |        | add_ln148_1    | add       | fabric                   | 0       |
+|     add_ln148_fu_267_p2                    |     |        | add_ln148      | add       | fabric                   | 0       |
+|     icmp_ln152_fu_273_p2                   |     |        | icmp_ln152     | seteq     | auto                     | 0       |
+|     select_ln150_fu_279_p3                 |     |        | select_ln150   | select    | auto_sel                 | 0       |
+|     select_ln148_fu_287_p3                 |     |        | select_ln148   | select    | auto_sel                 | 0       |
+|     mul_32s_16s_48_3_1_U29                 | 2   |        | mul_ln158      | mul       | auto                     | 2       |
+|     select_ln150_1_fu_363_p3               |     |        | select_ln150_1 | select    | auto_sel                 | 0       |
+|     add_ln158_fu_378_p2                    |     |        | add_ln158      | add       | fabric                   | 0       |
+|     add_ln152_fu_299_p2                    |     |        | add_ln152      | add       | fabric                   | 0       |
+|     icmp_ln152_1_fu_338_p2                 |     |        | icmp_ln152_1   | seteq     | auto                     | 0       |
+|     total_fu_396_p2                        |     |        | total          | add       | fabric                   | 0       |
+|     icmp_ln162_fu_520_p2                   |     |        | icmp_ln162     | seteq     | auto                     | 0       |
+|     sub_ln162_fu_409_p2                    |     |        | sub_ln162      | sub       | fabric                   | 0       |
+|     tmp_s_fu_420_p1                        |     |        | select_ln162   | select    | auto_sel                 | 0       |
+|     ctlz_32_32_1_1_U30                     |     |        | tmp_s          | ctlz      | auto                     | 0       |
+|     add_ln162_fu_436_p2                    |     |        | add_ln162      | add       | fabric                   | 0       |
+|     shl_ln162_fu_448_p2                    |     |        | shl_ln162      | shl       | auto_pipe                | 0       |
+|     select_ln162_1_fu_474_p3               |     |        | select_ln162_1 | select    | auto_sel                 | 0       |
+|     sub_ln162_1_fu_482_p2                  |     |        | sub_ln162_1    | sub       | fabric                   | 0       |
+|     add_ln162_1_fu_491_p2                  |     |        | add_ln162_1    | add       | fabric                   | 0       |
+|     dcmp_64ns_64ns_1_2_no_dsp_1_U28        |     |        | tmp_6          | dcmp      | auto                     | 1       |
+|     empty_fu_525_p2                        |     |        | empty          | or        | auto                     | 0       |
+|     temp_over_2_i_din                      |     |        | total_2        | select    | auto_sel                 | 0       |
+|    + hwconv_layer3_Pipeline_lp_cnv3_ch_st  | 0   |        |                |           |                          |         |
+|      icmp_ln128_fu_68_p2                   |     |        | icmp_ln128     | seteq     | auto                     | 0       |
+|      add_ln128_fu_74_p2                    |     |        | add_ln128      | add       | fabric                   | 0       |
+|   + hwconv_layer4                          | 10  |        |                |           |                          |         |
+|     icmp_ln182_fu_142_p2                   |     |        | icmp_ln182     | seteq     | auto                     | 0       |
+|     i_8_fu_148_p2                          |     |        | i_8            | add       | fabric                   | 0       |
+|     add_ln201_fu_173_p2                    |     |        | add_ln201      | add       | fabric                   | 0       |
+|     icmp_ln203_fu_180_p2                   |     |        | icmp_ln203     | setgt     | auto                     | 0       |
+|     add_ln203_fu_186_p2                    |     |        | add_ln203      | add       | fabric                   | 0       |
+|     empty_fu_197_p2                        |     |        | empty          | add       | fabric                   | 0       |
+|     empty_46_fu_204_p2                     |     |        | empty_46       | add       | fabric                   | 0       |
+|     p_cast_fu_211_p2                       |     |        | p_cast         | add       | fabric                   | 0       |
+|    + hwconv_layer4_Pipeline_lp_cnv4_ch_st  | 0   |        |                |           |                          |         |
+|      cmp15_fu_253_p2                       |     |        | cmp15          | setlt     | auto                     | 0       |
+|      icmp_ln185_fu_267_p2                  |     |        | icmp_ln185     | seteq     | auto                     | 0       |
+|      add_ln185_fu_273_p2                   |     |        | add_ln185      | add       | fabric                   | 0       |
+|    + hwconv_layer4_Pipeline_lp_cnv4_kf     | 10  |        |                |           |                          |         |
+|      empty_40_fu_310_p2                    |     |        | empty_40       | setgt     | auto                     | 0       |
+|      empty_41_fu_316_p2                    |     |        | empty_41       | setgt     | auto                     | 0       |
+|      empty_42_fu_322_p2                    |     |        | empty_42       | setgt     | auto                     | 0       |
+|      empty_43_fu_328_p2                    |     |        | empty_43       | setgt     | auto                     | 0       |
+|      empty_44_fu_334_p2                    |     |        | empty_44       | setgt     | auto                     | 0       |
+|      icmp_ln205_fu_348_p2                  |     |        | icmp_ln205     | seteq     | auto                     | 0       |
+|      add_ln205_fu_354_p2                   |     |        | add_ln205      | add       | fabric                   | 0       |
+|      mul_32s_16s_48_3_1_U44                | 2   |        | mul_ln212      | mul       | auto                     | 2       |
+|      sum_1_fu_415_p3                       |     |        | sum_1          | select    | auto_sel                 | 0       |
+|      mul_32s_16s_48_3_1_U45                | 2   |        | mul_ln212_1    | mul       | auto                     | 2       |
+|      add_ln212_fu_429_p2                   |     |        | add_ln212      | add       | fabric                   | 0       |
+|      sum_3_fu_444_p3                       |     |        | sum_3          | select    | auto_sel                 | 0       |
+|      mul_32s_16s_48_3_1_U46                | 2   |        | mul_ln212_2    | mul       | auto                     | 2       |
+|      add_ln212_1_fu_466_p2                 |     |        | add_ln212_1    | add       | fabric                   | 0       |
+|      sum_5_fu_481_p3                       |     |        | sum_5          | select    | auto_sel                 | 0       |
+|      mul_32s_16s_48_3_1_U47                | 2   |        | mul_ln212_3    | mul       | auto                     | 2       |
+|      add_ln212_2_fu_494_p2                 |     |        | add_ln212_2    | add       | fabric                   | 0       |
+|      sum_7_fu_509_p3                       |     |        | sum_7          | select    | auto_sel                 | 0       |
+|      mul_32s_16s_48_3_1_U48                | 2   |        | mul_ln212_4    | mul       | auto                     | 2       |
+|      add_ln212_3_fu_522_p2                 |     |        | add_ln212_3    | add       | fabric                   | 0       |
+|      sum_9_fu_537_p3                       |     |        | sum_9          | select    | auto_sel                 | 0       |
+|      icmp_ln215_fu_661_p2                  |     |        | icmp_ln215     | seteq     | auto                     | 0       |
+|      sub_ln215_fu_551_p2                   |     |        | sub_ln215      | sub       | fabric                   | 0       |
+|      tmp_7_fu_561_p1                       |     |        | select_ln215   | select    | auto_sel                 | 0       |
+|      ctlz_32_32_1_1_U49                    |     |        | tmp_7          | ctlz      | auto                     | 0       |
+|      add_ln215_fu_577_p2                   |     |        | add_ln215      | add       | fabric                   | 0       |
+|      shl_ln215_fu_589_p2                   |     |        | shl_ln215      | shl       | auto_pipe                | 0       |
+|      select_ln215_1_fu_615_p3              |     |        | select_ln215_1 | select    | auto_sel                 | 0       |
+|      sub_ln215_1_fu_623_p2                 |     |        | sub_ln215_1    | sub       | fabric                   | 0       |
+|      add_ln215_1_fu_632_p2                 |     |        | add_ln215_1    | add       | fabric                   | 0       |
+|      dcmp_64ns_64ns_1_2_no_dsp_1_U43       |     |        | tmp_4          | dcmp      | auto                     | 1       |
+|      empty_45_fu_666_p2                    |     |        | empty_45       | or        | auto                     | 0       |
+|      temp_over_3_i_din                     |     |        | total          | select    | auto_sel                 | 0       |
+|   + hwconv_layer5                          | 2   |        |                |           |                          |         |
+|     icmp_ln235_fu_233_p2                   |     |        | icmp_ln235     | seteq     | auto                     | 0       |
+|     i_6_fu_239_p2                          |     |        | i_6            | add       | fabric                   | 0       |
+|     icmp_ln259_fu_257_p2                   |     |        | icmp_ln259     | seteq     | auto                     | 0       |
+|     add_ln259_1_fu_263_p2                  |     |        | add_ln259_1    | add       | fabric                   | 0       |
+|     add_ln259_fu_269_p2                    |     |        | add_ln259      | add       | fabric                   | 0       |
+|     icmp_ln263_fu_275_p2                   |     |        | icmp_ln263     | seteq     | auto                     | 0       |
+|     select_ln261_fu_281_p3                 |     |        | select_ln261   | select    | auto_sel                 | 0       |
+|     select_ln259_fu_289_p3                 |     |        | select_ln259   | select    | auto_sel                 | 0       |
+|     mul_32s_16s_48_3_1_U73                 | 2   |        | mul_ln269      | mul       | auto                     | 2       |
+|     select_ln261_1_fu_365_p3               |     |        | select_ln261_1 | select    | auto_sel                 | 0       |
+|     add_ln269_fu_380_p2                    |     |        | add_ln269      | add       | fabric                   | 0       |
+|     add_ln263_fu_297_p2                    |     |        | add_ln263      | add       | fabric                   | 0       |
+|     icmp_ln263_1_fu_340_p2                 |     |        | icmp_ln263_1   | seteq     | auto                     | 0       |
+|     total_fu_398_p2                        |     |        | total          | add       | fabric                   | 0       |
+|     icmp_ln273_fu_522_p2                   |     |        | icmp_ln273     | seteq     | auto                     | 0       |
+|     sub_ln273_fu_411_p2                    |     |        | sub_ln273      | sub       | fabric                   | 0       |
+|     tmp_1_fu_422_p1                        |     |        | select_ln273   | select    | auto_sel                 | 0       |
+|     ctlz_32_32_1_1_U74                     |     |        | tmp_1          | ctlz      | auto                     | 0       |
+|     add_ln273_fu_438_p2                    |     |        | add_ln273      | add       | fabric                   | 0       |
+|     shl_ln273_fu_450_p2                    |     |        | shl_ln273      | shl       | auto_pipe                | 0       |
+|     select_ln273_1_fu_476_p3               |     |        | select_ln273_1 | select    | auto_sel                 | 0       |
+|     sub_ln273_1_fu_484_p2                  |     |        | sub_ln273_1    | sub       | fabric                   | 0       |
+|     add_ln273_1_fu_493_p2                  |     |        | add_ln273_1    | add       | fabric                   | 0       |
+|     dcmp_64ns_64ns_1_2_no_dsp_1_U72        |     |        | tmp_3          | dcmp      | auto                     | 1       |
+|     empty_fu_527_p2                        |     |        | empty          | or        | auto                     | 0       |
+|     output_flatten_din                     |     |        | total_1        | select    | auto_sel                 | 0       |
+|    + hwconv_layer5_Pipeline_lp_cnv5_ch_st  | 0   |        |                |           |                          |         |
+|      icmp_ln239_fu_68_p2                   |     |        | icmp_ln239     | seteq     | auto                     | 0       |
+|      add_ln239_fu_74_p2                    |     |        | add_ln239      | add       | fabric                   | 0       |
+|   + hwfc_layer1                            | 11  |        |                |           |                          |         |
+|    + hwfc_layer1_Pipeline_lp_fc1_1         | 11  |        |                |           |                          |         |
+|      icmp_ln13_fu_334_p2                   |     |        | icmp_ln13      | seteq     | auto                     | 0       |
+|      i_2_fu_340_p2                         |     |        | i_2            | add       | fabric                   | 0       |
+|      add_ln13_6_fu_349_p2                  |     |        | add_ln13_6     | add       | fabric                   | 0       |
+|      icmp_ln13_1_fu_355_p2                 |     |        | icmp_ln13_1    | seteq     | auto                     | 0       |
+|      select_ln13_fu_361_p3                 |     |        | select_ln13    | select    | auto_sel                 | 0       |
+|      next_mul_fu_382_p2                    |     |        | next_mul       | add       | fabric                   | 0       |
+|      mac_muladd_11s_7ns_7ns_11_4_1_U85     | 1   |        | mul            | mul       | dsp_slice                | 3       |
+|      mac_muladd_11s_7ns_7ns_11_4_1_U85     | 1   |        | add            | add       | dsp_slice                | 3       |
+|      mul_32s_14s_46_3_1_U80                | 2   |        | mul_ln19       | mul       | auto                     | 2       |
+|      add_ln19_fu_475_p2                    |     |        | add_ln19       | add       | fabric                   | 0       |
+|      mul_32s_16s_48_3_1_U84                | 2   |        | mul_ln19_1     | mul       | auto                     | 2       |
+|      add_ln19_1_fu_499_p2                  |     |        | add_ln19_1     | add       | fabric                   | 0       |
+|      mul_32s_15s_47_3_1_U82                | 2   |        | mul_ln19_2     | mul       | auto                     | 2       |
+|      add_ln19_2_fu_525_p2                  |     |        | add_ln19_2     | add       | fabric                   | 0       |
+|      mul_32s_14s_46_3_1_U81                | 2   |        | mul_ln19_3     | mul       | auto                     | 2       |
+|      add_ln19_3_fu_552_p2                  |     |        | add_ln19_3     | add       | fabric                   | 0       |
+|      mul_32s_15s_47_3_1_U83                | 2   |        | mul_ln19_4     | mul       | auto                     | 2       |
+|      add_ln19_4_fu_579_p2                  |     |        | add_ln19_4     | add       | fabric                   | 0       |
+|      add_ln13_fu_620_p2                    |     |        | add_ln13       | add       | fabric                   | 0       |
+|      add_ln13_1_fu_625_p2                  |     |        | add_ln13_1     | add       | fabric                   | 0       |
+|      add_ln13_2_fu_630_p2                  |     |        | add_ln13_2     | add       | fabric                   | 0       |
+|      add_ln13_3_fu_635_p2                  |     |        | add_ln13_3     | add       | fabric                   | 0       |
+|      add_ln13_4_fu_640_p2                  |     |        | add_ln13_4     | add       | fabric                   | 0       |
+|   + hwfc_act_layer1                        | 0   |        |                |           |                          |         |
+|     icmp_ln34_fu_81_p2                     |     |        | icmp_ln34      | seteq     | auto                     | 0       |
+|     i_4_fu_87_p2                           |     |        | i_4            | add       | fabric                   | 0       |
+|     icmp_ln36_fu_107_p2                    |     |        | icmp_ln36      | setgt     | auto                     | 0       |
+|     max_val_1_fu_112_p3                    |     |        | max_val_1      | select    | auto_sel                 | 0       |
+|     max_idx_1_fu_119_p3                    |     |        | max_idx_1      | select    | auto_sel                 | 0       |
++--------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------------------------------------+---------------+-----------+------+------+--------+------------------------------------------+--------+---------+------------------+
+| Name                                            | Usage         | Type      | BRAM | URAM | Pragma | Variable                                 | Impl   | Latency | Bitwidth, Depth, |
+|                                                 |               |           |      |      |        |                                          |        |         | Banks            |
++-------------------------------------------------+---------------+-----------+------+------+--------+------------------------------------------+--------+---------+------------------+
+| + gesture_detect                                |               |           | 18   | 0    |        |                                          |        |         |                  |
+|   CNN_CTRL_s_axi_U                              | interface     | s_axilite |      |      |        |                                          |        |         |                  |
+|   gesture_mem_m_axi_U                           | interface     | m_axi     | 2    |      |        |                                          |        |         |                  |
+|   imu_data_U                                    | ram_1p array  |           | 4    |      |        | imu_data                                 | auto   | 1       | 32, 1860, 1      |
+|  + cnn_1d                                       |               |           | 12   | 0    |        |                                          |        |         |                  |
+|    temp_over_0_U                                | fifo channel  | stream    |      |      |        | temp_over_0                              | srl    | 0       | 32, 2, 1         |
+|    temp_over_1_U                                | fifo channel  | stream    |      |      |        | temp_over_1                              | srl    | 0       | 32, 2, 1         |
+|    temp_over_2_U                                | fifo channel  | stream    |      |      |        | temp_over_2                              | srl    | 0       | 32, 2, 1         |
+|    temp_over_3_U                                | fifo channel  | stream    |      |      |        | temp_over_3                              | srl    | 0       | 32, 2, 1         |
+|    output_flatten_U                             | fifo channel  | stream    |      |      |        | output_flatten                           | srl    | 0       | 32, 4, 1         |
+|    temp_output_U                                | fifo channel  | stream    |      |      |        | temp_output                              | srl    | 0       | 32, 2, 1         |
+|   + hwconv_layer1                               |               |           | 0    | 0    |        |                                          |        |         |                  |
+|     conv_weights_layer1_weights_U               | rom_1p        |           |      |      | pragma | conv_weights_layer1_weights              | lutram | 1       | 16, 504, 1       |
+|   + hwconv_layer2                               |               |           | 0    | 0    |        |                                          |        |         |                  |
+|     line_buffer_U                               | ram_1p array  |           |      |      |        | line_buffer                              | auto   | 1       | 32, 12, 1        |
+|     line_buffer_1_U                             | ram_1p array  |           |      |      |        | line_buffer_1                            | auto   | 1       | 32, 12, 1        |
+|     line_buffer_2_U                             | ram_1p array  |           |      |      |        | line_buffer_2                            | auto   | 1       | 32, 12, 1        |
+|     line_buffer_3_U                             | ram_1p array  |           |      |      |        | line_buffer_3                            | auto   | 1       | 32, 12, 1        |
+|     line_buffer_4_U                             | ram_1p array  |           |      |      |        | line_buffer_4                            | auto   | 1       | 32, 12, 1        |
+|     p_ZN12conv_weightsL14layer2_weightsE_0_U    | rom_1p        |           |      |      |        | p_ZN12conv_weightsL14layer2_weightsE_0   | auto   | 1       | 16, 60, 1        |
+|   + hwconv_layer3                               |               |           | 1    | 0    |        |                                          |        |         |                  |
+|     line_buffer_U                               | ram_1p array  |           |      |      |        | line_buffer                              | auto   | 1       | 32, 12, 1        |
+|     layer3_weights_70_U                         | rom_1p        |           | 1    |      |        | layer3_weights_70                        | auto   | 1       | 16, 240, 1       |
+|     conv_weights_layer3_biases_U                | rom_1p        |           |      |      |        | conv_weights_layer3_biases               | auto   | 1       | 16, 20, 1        |
+|   + hwconv_layer4                               |               |           | 0    | 0    |        |                                          |        |         |                  |
+|     line_buffer_U                               | ram_1p array  |           |      |      |        | line_buffer                              | auto   | 1       | 32, 20, 1        |
+|     line_buffer_2_U                             | ram_2p array  |           |      |      |        | line_buffer_2                            | auto   | 1       | 32, 20, 1        |
+|     line_buffer_4_U                             | ram_2p array  |           |      |      |        | line_buffer_4                            | auto   | 1       | 32, 20, 1        |
+|     line_buffer_6_U                             | ram_2p array  |           |      |      |        | line_buffer_6                            | auto   | 1       | 32, 20, 1        |
+|     line_buffer_8_U                             | ram_2p array  |           |      |      |        | line_buffer_8                            | auto   | 1       | 32, 20, 1        |
+|    + hwconv_layer4_Pipeline_lp_cnv4_ch_st       |               |           | 0    | 0    |        |                                          |        |         |                  |
+|      line_buffer_7_U                            | ram_s2p array |           |      |      |        | line_buffer_7                            | auto   | 1       | 32, 20, 1        |
+|      line_buffer_5_U                            | ram_s2p array |           |      |      |        | line_buffer_5                            | auto   | 1       | 32, 20, 1        |
+|      line_buffer_3_U                            | ram_s2p array |           |      |      |        | line_buffer_3                            | auto   | 1       | 32, 20, 1        |
+|      line_buffer_1_U                            | ram_s2p array |           |      |      |        | line_buffer_1                            | auto   | 1       | 32, 20, 1        |
+|    + hwconv_layer4_Pipeline_lp_cnv4_kf          |               |           | 0    | 0    |        |                                          |        |         |                  |
+|      p_ZN12conv_weightsL14layer4_weightsE_0_0_U | rom_1p        |           |      |      |        | p_ZN12conv_weightsL14layer4_weightsE_0_0 | auto   | 1       | 16, 20, 1        |
+|      p_ZN12conv_weightsL14layer4_weightsE_0_1_U | rom_1p        |           |      |      |        | p_ZN12conv_weightsL14layer4_weightsE_0_1 | auto   | 1       | 16, 20, 1        |
+|      p_ZN12conv_weightsL14layer4_weightsE_0_2_U | rom_1p        |           |      |      |        | p_ZN12conv_weightsL14layer4_weightsE_0_2 | auto   | 1       | 16, 20, 1        |
+|      p_ZN12conv_weightsL14layer4_weightsE_0_3_U | rom_1p        |           |      |      |        | p_ZN12conv_weightsL14layer4_weightsE_0_3 | auto   | 1       | 16, 20, 1        |
+|      p_ZN12conv_weightsL14layer4_weightsE_0_4_U | rom_1p        |           |      |      |        | p_ZN12conv_weightsL14layer4_weightsE_0_4 | auto   | 1       | 16, 20, 1        |
+|   + hwconv_layer5                               |               |           | 1    | 0    |        |                                          |        |         |                  |
+|     line_buffer_U                               | ram_1p array  |           |      |      |        | line_buffer                              | auto   | 1       | 32, 20, 1        |
+|     layer5_weights_69_U                         | rom_1p        |           | 1    |      |        | layer5_weights_69                        | auto   | 1       | 16, 520, 1       |
+|     conv_weights_layer5_biases_U                | rom_1p        |           |      |      |        | conv_weights_layer5_biases               | auto   | 1       | 16, 26, 1        |
+|   + hwfc_layer1                                 |               |           | 10   | 0    |        |                                          |        |         |                  |
+|    + hwfc_layer1_Pipeline_lp_fc1_1              |               |           | 10   | 0    |        |                                          |        |         |                  |
+|      p_ZN7weightsL14layer1_weightsE_0_U         | rom_1p        |           | 2    |      |        | p_ZN7weightsL14layer1_weightsE_0         | auto   | 1       | 14, 1976, 1      |
+|      p_ZN7weightsL14layer1_weightsE_1_U         | rom_1p        |           | 2    |      |        | p_ZN7weightsL14layer1_weightsE_1         | auto   | 1       | 16, 1976, 1      |
+|      p_ZN7weightsL14layer1_weightsE_2_U         | rom_1p        |           | 2    |      |        | p_ZN7weightsL14layer1_weightsE_2         | auto   | 1       | 15, 1976, 1      |
+|      p_ZN7weightsL14layer1_weightsE_3_U         | rom_1p        |           | 2    |      |        | p_ZN7weightsL14layer1_weightsE_3         | auto   | 1       | 14, 1976, 1      |
+|      p_ZN7weightsL14layer1_weightsE_4_U         | rom_1p        |           | 2    |      |        | p_ZN7weightsL14layer1_weightsE_4         | auto   | 1       | 15, 1976, 1      |
++-------------------------------------------------+---------------+-----------+------+------+--------+------------------------------------------+--------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+-----------------------------------------------------------------------+--------------------------------------------------------+
+| Type            | Options                                                               | Location                                               |
++-----------------+-----------------------------------------------------------------------+--------------------------------------------------------+
+| BIND_STORAGE    | variable=kernel type=rom_1p impl=lutram                               | conv_layers.cpp:14 in hwconv_layer1, kernel            |
+| PIPELINE        | off                                                                   | conv_layers.cpp:18 in hwconv_layer1                    |
+| UNROLL          | off                                                                   | conv_layers.cpp:19 in hwconv_layer1                    |
+| PIPELINE        | off                                                                   | conv_layers.cpp:23 in hwconv_layer1                    |
+| UNROLL          | off                                                                   | conv_layers.cpp:24 in hwconv_layer1                    |
+| PIPELINE        | off                                                                   | conv_layers.cpp:29 in hwconv_layer1                    |
+| UNROLL          | off                                                                   | conv_layers.cpp:30 in hwconv_layer1                    |
+| PIPELINE        | II = 1                                                                | conv_layers.cpp:33 in hwconv_layer1                    |
+| ARRAY_PARTITION | variable=line_buffer type=complete dim=2                              | conv_layers.cpp:59 in hwconv_layer2, line_buffer       |
+| PIPELINE        | off                                                                   | conv_layers.cpp:65 in hwconv_layer2                    |
+| PIPELINE        | off                                                                   | conv_layers.cpp:69 in hwconv_layer2                    |
+| UNROLL          |                                                                       | conv_layers.cpp:72 in hwconv_layer2                    |
+| PIPELINE        | off                                                                   | conv_layers.cpp:90 in hwconv_layer2                    |
+| PIPELINE        | ii=2                                                                  | conv_layers.cpp:94 in hwconv_layer2                    |
+| BIND_OP         | variable=prod op=mul impl=dsp latency=4                               | conv_layers.cpp:100 in hwconv_layer2, prod             |
+| ARRAY_PARTITION | variable=line_buffer type=complete dim=2                              | conv_layers.cpp:121 in hwconv_layer3, line_buffer      |
+| PIPELINE        | off                                                                   | conv_layers.cpp:126 in hwconv_layer3                   |
+| UNROLL          |                                                                       | conv_layers.cpp:132 in hwconv_layer3                   |
+| PIPELINE        | off                                                                   | conv_layers.cpp:150 in hwconv_layer3                   |
+| ARRAY_PARTITION | variable=line_buffer type=complete dim=2                              | conv_layers.cpp:179 in hwconv_layer4, line_buffer      |
+| UNROLL          |                                                                       | conv_layers.cpp:189 in hwconv_layer4                   |
+| ARRAY_PARTITION | variable=line_buffer type=complete dim=2                              | conv_layers.cpp:232 in hwconv_layer5, line_buffer      |
+| PIPELINE        | off                                                                   | conv_layers.cpp:237 in hwconv_layer5                   |
+| UNROLL          |                                                                       | conv_layers.cpp:243 in hwconv_layer5                   |
+| PIPELINE        | off                                                                   | conv_layers.cpp:261 in hwconv_layer5                   |
+| INLINE          |                                                                       | conv_layers.cpp:284 in conv_to_fc                      |
+| DATAFLOW        |                                                                       | conv_layers.cpp:285 in conv_to_fc                      |
+| STREAM          | variable=temp_over_0 depth=2                                          | conv_layers.cpp:294 in conv_to_fc, temp_over_0         |
+| STREAM          | variable=temp_over_1 depth=2                                          | conv_layers.cpp:295 in conv_to_fc, temp_over_1         |
+| STREAM          | variable=temp_over_2 depth=2                                          | conv_layers.cpp:296 in conv_to_fc, temp_over_2         |
+| STREAM          | variable=temp_over_3 depth=2                                          | conv_layers.cpp:297 in conv_to_fc, temp_over_3         |
+| ARRAY_PARTITION | variable=sum_arr type=complete                                        | fc_layers.cpp:10 in hwfc_layer1, sum_arr               |
+| ARRAY_PARTITION | variable=weights type=cyclic factor=5                                 | fc_layers.cpp:11 in hwfc_layer1, weights               |
+| UNROLL          | factor = 5                                                            | fc_layers.cpp:18 in hwfc_layer1                        |
+| UNROLL          | factor = 5                                                            | fc_layers.cpp:24 in hwfc_layer1                        |
+| INLINE          |                                                                       | fc_layers.cpp:47 in fc_nn_inference                    |
+| DATAFLOW        |                                                                       | fc_layers.cpp:48 in fc_nn_inference                    |
+| STREAM          | variable=temp_output depth=2                                          | fc_layers.cpp:51 in fc_nn_inference, temp_output       |
+| DATAFLOW        |                                                                       | main_gestures.cpp:5 in cnn_1d                          |
+| STREAM          | variable=output_flatten depth=4                                       | main_gestures.cpp:8 in cnn_1d, output_flatten          |
+| INTERFACE       | m_axi port=input_imu_data offset=off bundle=gesture_mem depth=(310*6) | main_gestures.cpp:16 in gesture_detect, input_imu_data |
+| INTERFACE       | s_axilite port=pred_out bundle=CNN_CTRL                               | main_gestures.cpp:18 in gesture_detect, pred_out       |
+| INTERFACE       | s_axilite port=return bundle=CNN_CTRL                                 | main_gestures.cpp:19 in gesture_detect, return         |
+| PIPELINE        | ii=1                                                                  | main_gestures.cpp:28 in gesture_detect                 |
++-----------------+-----------------------------------------------------------------------+--------------------------------------------------------+
+
+

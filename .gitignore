@@ -1,0 +1,10 @@
+build/
+*.jou
+*.log
+.Xil/
+cnn_csim_work/
+__pycache__/
+.ipynb_checkpoints/
+SNN/training/output/
+CNN/training/*.pt
+CNN/training/*_lowercase.npz
